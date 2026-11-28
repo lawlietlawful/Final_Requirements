@@ -4,81 +4,199 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Final Requirements - System Launcher</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background: #0f172a;
+            background: #090d16;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(59, 130, 246, 0.12) 0px, transparent 55%),
+                radial-gradient(at 85% 85%, rgba(139, 92, 246, 0.12) 0px, transparent 55%);
             color: #e2e8f0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 2rem 1.5rem;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 940px;
             width: 100%;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
 
         .header .logo {
-            font-size: 3rem;
+            font-size: 2.8rem;
             margin-bottom: 0.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
         }
 
         .header h1 {
             font-size: 2.2rem;
             font-weight: 800;
             color: #f8fafc;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
             letter-spacing: -0.02em;
         }
 
         .header p {
             color: #94a3b8;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .badge {
             display: inline-block;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
             color: white;
-            padding: 0.25rem 0.75rem;
+            padding: 0.3rem 0.85rem;
             border-radius: 999px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             margin-bottom: 1rem;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Workstation Selector Toolbar */
+        .workstation-bar {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .workstation-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .workstation-info .icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 1px solid #334155;
+        }
+
+        .workstation-info .title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .workstation-info .sub {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .host-switch-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0b1120;
+            padding: 0.3rem;
+            border-radius: 10px;
+            border: 1px solid #1e293b;
+        }
+
+        .host-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .host-btn.active {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        }
+
+        .host-input-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .host-input {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #f1f5f9;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            width: 140px;
+        }
+
+        .host-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        /* Direct Notice for Client PC */
+        .client-notice {
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.82rem;
+            color: #93c5fd;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
         }
 
         .cards {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
         }
 
         .card {
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: #0f172a;
+            border: 1px solid #1e293b;
             border-radius: 16px;
             padding: 2rem;
             text-decoration: none;
             color: inherit;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             cursor: pointer;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
         }
 
         .card::before {
@@ -91,7 +209,7 @@
         }
 
         .card-canteen::before {
-            background: linear-gradient(90deg, #f59e0b, #f97316);
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
         }
 
         .card-inventory::before {
@@ -99,49 +217,68 @@
         }
 
         .card:hover {
-            border-color: #64748b;
+            border-color: #475569;
             transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.6);
         }
 
         .card .icon {
-            font-size: 3rem;
+            font-size: 2.8rem;
             margin-bottom: 1rem;
         }
 
         .card h2 {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 700;
             color: #f8fafc;
             margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card .station-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .card .desc {
             color: #94a3b8;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.6;
             margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .card .url {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: #0f172a;
-            border: 1px solid #334155;
-            padding: 0.5rem 1rem;
+            justify-content: space-between;
+            background: #090d16;
+            border: 1px solid #1e293b;
+            padding: 0.6rem 1rem;
             border-radius: 8px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.82rem;
             color: #60a5fa;
+            width: 100%;
         }
 
         .card .url .arrow {
             transition: transform 0.2s;
+            color: #94a3b8;
         }
 
         .card:hover .url .arrow {
             transform: translateX(4px);
+            color: #60a5fa;
         }
 
         .status-bar {
@@ -161,15 +298,16 @@
 
         .status-dot.online {
             background: #22c55e;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+            50% { opacity: 0.4; }
         }
 
         .status-text {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -177,14 +315,14 @@
         }
 
         .features {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 16px;
-            padding: 2rem;
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 1.75rem;
         }
 
         .features h3 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
             color: #f8fafc;
             margin-bottom: 1rem;
@@ -200,7 +338,7 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: #cbd5e1;
         }
 
@@ -213,12 +351,13 @@
             text-align: center;
             margin-top: 2rem;
             color: #475569;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         @media (max-width: 640px) {
             .cards { grid-template-columns: 1fr; }
             .header h1 { font-size: 1.6rem; }
+            .workstation-bar { flex-direction: column; align-items: stretch; }
         }
     </style>
 </head>
@@ -231,55 +370,88 @@
             <p>Canteen POS &amp; Inventory Management — Unified on PostgreSQL</p>
         </div>
 
+        <!-- Workstation & Target Server Bar -->
+        <div class="workstation-bar">
+            <div class="workstation-info">
+                <div class="icon-badge">🌐</div>
+                <div>
+                    <div class="title">Workstation Connection Mode</div>
+                    <div class="sub">Select whether this PC is the Main Server or a Client PC</div>
+                </div>
+            </div>
+
+            <div class="host-switch-group">
+                <button type="button" class="host-btn" id="btn-local" onclick="setHost('127.0.0.1')">💻 Server (Localhost)</button>
+                <button type="button" class="host-btn active" id="btn-server" onclick="setHost('192.168.0.32')">🖥️ Server (192.168.0.32)</button>
+                <div class="host-input-wrap">
+                    <input type="text" id="custom-ip" class="host-input" value="192.168.0.32" placeholder="IP Address" onchange="setHost(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Station Friendly Guidance -->
+        <div class="client-notice">
+            <span style="font-size: 1.1rem;">💡</span>
+            <div>
+                <strong>Using the Client PC (PC-2MU)?</strong> No setup, PHP, or PostgreSQL installation is needed on the client! Just make sure the server PC is running, and click <strong>Inventory System</strong> below.
+            </div>
+        </div>
+
         <div class="cards">
             <!-- Canteen POS Card -->
-            <a class="card card-canteen" href="http://127.0.0.1:8000" target="_blank" id="card-canteen">
+            <a class="card card-canteen" href="http://192.168.0.32:8000" target="_blank" id="card-canteen">
                 <div class="status-bar">
                     <div class="status-dot" id="status-canteen"></div>
                     <span class="status-text" id="status-text-canteen">Checking...</span>
                 </div>
                 <div class="icon">🍽️</div>
-                <h2>Canteen POS</h2>
+                <h2>
+                    <span>Canteen POS</span>
+                    <span class="station-tag">Server PC</span>
+                </h2>
                 <div class="desc">
-                    Point-of-Sale terminal for cashiers. Dine-in &amp; take-out orders,
-                    student/senior discounts, real-time inventory stock checks, and receipt printing.
+                    Point-of-Sale terminal for cashiers. Cash &amp; GCash payments, student discounts, 
+                    dine-in/take-out, live inventory deduction, and instant thermal receipts.
                 </div>
                 <div class="url">
-                    <span>http://127.0.0.1:8000</span>
+                    <span id="url-canteen">http://192.168.0.32:8000</span>
                     <span class="arrow">→</span>
                 </div>
             </a>
 
             <!-- Inventory System Card -->
-            <a class="card card-inventory" href="http://127.0.0.1:8001" target="_blank" id="card-inventory">
+            <a class="card card-inventory" href="http://192.168.0.32:8001" target="_blank" id="card-inventory">
                 <div class="status-bar">
                     <div class="status-dot" id="status-inventory"></div>
                     <span class="status-text" id="status-text-inventory">Checking...</span>
                 </div>
                 <div class="icon">📦</div>
-                <h2>Inventory System</h2>
+                <h2>
+                    <span>Inventory System</span>
+                    <span class="station-tag" style="background: rgba(37, 99, 235, 0.2); color: #60a5fa; border-color: rgba(59, 130, 246, 0.4);">Client PC</span>
+                </h2>
                 <div class="desc">
-                    Warehouse management for stock control. Product management, stock movements,
-                    purchase orders, supplier tracking, and low-stock alerts.
+                    Warehouse management terminal. Live stock counts, automatic stock deductions from POS, 
+                    purchase orders, suppliers, and restock alerts.
                 </div>
                 <div class="url">
-                    <span>http://127.0.0.1:8001</span>
+                    <span id="url-inventory">http://192.168.0.32:8001</span>
                     <span class="arrow">→</span>
                 </div>
             </a>
         </div>
 
         <div class="features">
-            <h3>⚙️ System Features</h3>
+            <h3>⚙️ Unified System Features</h3>
             <div class="feature-grid">
-                <div class="feature-item"><span class="check">✓</span> Centralized PostgreSQL Database</div>
-                <div class="feature-item"><span class="check">✓</span> Real-time Stock Synchronization</div>
-                <div class="feature-item"><span class="check">✓</span> Dine-In / Take-Out Toggle</div>
+                <div class="feature-item"><span class="check">✓</span> Centralized PostgreSQL Database (Port 5433)</div>
+                <div class="feature-item"><span class="check">✓</span> Live Cross-PC Stock Deduction</div>
+                <div class="feature-item"><span class="check">✓</span> Zero-Install Client PC Connection</div>
+                <div class="feature-item"><span class="check">✓</span> Role-Based Landing (POS vs Dashboard)</div>
+                <div class="feature-item"><span class="check">✓</span> Bespoke Crisp Vector Product Graphics</div>
                 <div class="feature-item"><span class="check">✓</span> Student &amp; Senior 20% Discount</div>
-                <div class="feature-item"><span class="check">✓</span> Cash &amp; GCash Payment</div>
-                <div class="feature-item"><span class="check">✓</span> Printable Thermal Receipts</div>
-                <div class="feature-item"><span class="check">✓</span> Sales Reports &amp; Analytics</div>
-                <div class="feature-item"><span class="check">✓</span> Role-Based Authentication</div>
+                <div class="feature-item"><span class="check">✓</span> Cash &amp; GCash Payment Channels</div>
+                <div class="feature-item"><span class="check">✓</span> Printable POS Thermal Receipts</div>
             </div>
         </div>
 
@@ -290,33 +462,69 @@
     </div>
 
     <script>
-        // Auto-check server status on page load
+        let currentHost = '192.168.0.32';
+
+        // Auto-detect if user opened directly on localhost
+        if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+            currentHost = '127.0.0.1';
+            document.getElementById('btn-local').classList.add('active');
+            document.getElementById('btn-server').classList.remove('active');
+            document.getElementById('custom-ip').value = '127.0.0.1';
+        }
+
+        function setHost(host) {
+            if (!host) host = '192.168.0.32';
+            currentHost = host.trim();
+            document.getElementById('custom-ip').value = currentHost;
+
+            if (currentHost === '127.0.0.1' || currentHost === 'localhost') {
+                document.getElementById('btn-local').classList.add('active');
+                document.getElementById('btn-server').classList.remove('active');
+            } else {
+                document.getElementById('btn-server').classList.add('active');
+                document.getElementById('btn-local').classList.remove('active');
+            }
+
+            const canteenUrl = `http://${currentHost}:8000`;
+            const invUrl = `http://${currentHost}:8001`;
+
+            document.getElementById('card-canteen').href = canteenUrl;
+            document.getElementById('url-canteen').textContent = canteenUrl;
+
+            document.getElementById('card-inventory').href = invUrl;
+            document.getElementById('url-inventory').textContent = invUrl;
+
+            checkAll();
+        }
+
         async function checkServer(url, dotId, textId) {
             const dot = document.getElementById(dotId);
             const text = document.getElementById(textId);
             try {
                 const controller = new AbortController();
-                const timeout = setTimeout(() => controller.abort(), 3000);
+                const timeout = setTimeout(() => controller.abort(), 2500);
                 await fetch(url, { mode: 'no-cors', signal: controller.signal });
                 clearTimeout(timeout);
                 dot.classList.add('online');
-                text.textContent = 'Online';
+                text.textContent = 'Online & Ready';
                 text.style.color = '#22c55e';
             } catch (e) {
                 dot.classList.remove('online');
-                text.textContent = 'Offline — Run START_ALL_SYSTEMS.bat';
+                text.textContent = 'Offline (Check Server)';
                 text.style.color = '#ef4444';
             }
         }
 
-        checkServer('http://127.0.0.1:8000', 'status-canteen', 'status-text-canteen');
-        checkServer('http://127.0.0.1:8001', 'status-inventory', 'status-text-inventory');
+        function checkAll() {
+            checkServer(`http://${currentHost}:8000`, 'status-canteen', 'status-text-canteen');
+            checkServer(`http://${currentHost}:8001`, 'status-inventory', 'status-text-inventory');
+        }
 
-        // Re-check every 10 seconds
-        setInterval(() => {
-            checkServer('http://127.0.0.1:8000', 'status-canteen', 'status-text-canteen');
-            checkServer('http://127.0.0.1:8001', 'status-inventory', 'status-text-inventory');
-        }, 10000);
+        // Initialize URLs and ping
+        setHost(currentHost);
+
+        // Ping check every 8 seconds
+        setInterval(checkAll, 8000);
     </script>
 </body>
 </html>

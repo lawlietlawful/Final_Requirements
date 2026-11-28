@@ -87,47 +87,136 @@
                     @forelse ($products as $p)
                         @php
                             $isUnavailable = (!$p->is_available || $p->stock_qty <= 0);
+                            $catName = strtolower($p->category->name ?? $p->category->category_name ?? '');
+                            $prodName = strtolower($p->name ?? $p->product_name ?? '');
+
+                            // Short, punchy category labels to fit card headers perfectly without truncation
+                            $shortCat = match(true) {
+                                str_contains($catName, 'soda') || str_contains($catName, 'beverage') => 'Beverages',
+                                str_contains($catName, 'chip') || str_contains($catName, 'junk') => 'Chips & Snacks',
+                                str_contains($catName, 'biscuit') || str_contains($catName, 'cracker') => 'Biscuits',
+                                str_contains($catName, 'sweet') || str_contains($catName, 'space') => 'Quick Food',
+                                default => ($p->category->name ?? $p->category->category_name ?? 'General'),
+                            };
+
+                            // Professional Bespoke Vector Product Graphic (100% vector SVG, zero AI-generated placeholders)
+                            $svgContent = '';
+                            $iconBg = '#f8fafc';
+                            $iconBorder = '#e2e8f0';
+
+                            if (str_contains($prodName, 'water')) {
+                                $iconBg = '#f0f9ff';
+                                $iconBorder = '#bae6fd';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="3" rx="1" fill="#0284c7" fill-opacity="0.2"/><path d="M10 5v2a3 3 0 0 1-3 3v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V10a3 3 0 0 1-3-3V5"/><path d="M7 14c1.5 1 3 1 5 0s3.5-1 5 0" stroke-width="1.4"/></svg>';
+                            } elseif (str_contains($prodName, 'coke') || str_contains($prodName, 'cola')) {
+                                $iconBg = '#fef2f2';
+                                $iconBorder = '#fecaca';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="3" fill="#dc2626" fill-opacity="0.15"/><ellipse cx="12" cy="4" rx="6" ry="1.5" stroke="#b91c1c" fill="#fecaca"/><path d="M10.5 3.5h3"/><path d="M6 10c2-1 4 1 6 0s4 1 6 0" stroke-width="1.4" stroke="#ef4444"/><path d="M6 14c2-1 4 1 6 0s4 1 6 0" stroke-width="1.4" stroke="#ef4444"/><ellipse cx="12" cy="20" rx="6" ry="1" stroke="#b91c1c"/></svg>';
+                            } elseif (str_contains($prodName, 'royal')) {
+                                $iconBg = '#fff7ed';
+                                $iconBorder = '#fed7aa';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="3" fill="#ea580c" fill-opacity="0.15"/><ellipse cx="12" cy="4" rx="6" ry="1.5" stroke="#c2410c" fill="#ffedd5"/><circle cx="12" cy="12.5" r="3.5" fill="#ea580c" fill-opacity="0.25"/><path d="M12 9v7M8.5 12.5h7" stroke="#ea580c" stroke-width="1.2"/><ellipse cx="12" cy="20" rx="6" ry="1" stroke="#c2410c"/></svg>';
+                            } elseif (str_contains($prodName, 'sprite')) {
+                                $iconBg = '#f0fdf4';
+                                $iconBorder = '#bbf7d0';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="3" fill="#16a34a" fill-opacity="0.15"/><ellipse cx="12" cy="4" rx="6" ry="1.5" stroke="#15803d" fill="#dcfce7"/><path d="M12 9.5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#22c55e" stroke="#15803d" stroke-width="1"/><ellipse cx="12" cy="20" rx="6" ry="1" stroke="#15803d"/></svg>';
+                            } elseif (str_contains($prodName, 'piattos')) {
+                                $iconBg = '#fefce8';
+                                $iconBorder = '#fef08a';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 21,7.5 21,16.5 12,22 3,16.5 3,7.5" fill="#f59e0b" fill-opacity="0.25"/><circle cx="9.5" cy="10" r="1.2" fill="#d97706"/><circle cx="14.5" cy="9.5" r="1.2" fill="#d97706"/><circle cx="12" cy="14.5" r="1.4" fill="#d97706"/><circle cx="8" cy="14" r="0.8" fill="#d97706"/><circle cx="16" cy="14" r="0.8" fill="#d97706"/></svg>';
+                            } elseif (str_contains($prodName, 'mang juan')) {
+                                $iconBg = '#fef2f2';
+                                $iconBorder = '#fecaca';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c2-5 7-7 11-4s3 7 0 9-7 2-9-1" fill="#ea580c" fill-opacity="0.2"/><path d="M12 5c2-2 5-1 5 2 0 4-4 8-7 10" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><path d="M17 5c1-2 3-2 4-2" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/></svg>';
+                            } elseif (str_contains($prodName, 'oishi')) {
+                                $iconBg = '#fff7ed';
+                                $iconBorder = '#fed7aa';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16c0-6 4-11 11-11a5 5 0 0 1 5 5c0 4-3 7-7 7-3 0-6-1-9-1z" fill="#f97316" fill-opacity="0.25"/><path d="M10 8c2 2 3 5 3 7"/><path d="M14 7c1 2 2 4 1 7"/><circle cx="18" cy="8" r="1" fill="#ea580c"/><path d="M4 18l-2 2M5 14l-3 1" stroke-width="1.4"/></svg>';
+                            } elseif (str_contains($prodName, 'chippy')) {
+                                $iconBg = '#fff7ed';
+                                $iconBorder = '#fed7aa';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-10 11-13 16-8s0 10-6 10-7-1-10-2z" fill="#ea580c" fill-opacity="0.22"/><path d="M8 12c2 1 4 2 6 2"/><path d="M10 9c2 1 4 2 5 2"/><path d="M14 4c0 2-1 3-2 4 1 0 2-1 2-2 1 1 2 3 1 5" stroke="#ea580c" stroke-width="1.5"/></svg>';
+                            } elseif (str_contains($prodName, 'nova')) {
+                                $iconBg = '#fefce8';
+                                $iconBorder = '#fef08a';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2-6 8-11 14-8s3 9-1 11-9 1-13-3z" fill="#eab308" fill-opacity="0.2"/><path d="M6 14c3 1 6 2 9 0"/><path d="M8 11c3 1 5 1 8-1"/><path d="M17 4l-4 6M15 4l1 3M17 6l-2 2M13 7l2 1" stroke="#ca8a04" stroke-width="1.4" stroke-linecap="round"/></svg>';
+                            } elseif (str_contains($prodName, 'skyflakes') || str_contains($prodName, 'cracker') || str_contains($catName, 'biscuit')) {
+                                $iconBg = '#fefce8';
+                                $iconBorder = '#fef08a';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" fill="#f59e0b" fill-opacity="0.2"/><line x1="9" y1="5" x2="9" y2="19" stroke-dasharray="1 2"/><line x1="15" y1="5" x2="15" y2="19" stroke-dasharray="1 2"/><circle cx="6" cy="9" r="0.8" fill="#d97706"/><circle cx="6" cy="15" r="0.8" fill="#d97706"/><circle cx="12" cy="9" r="0.8" fill="#d97706"/><circle cx="12" cy="15" r="0.8" fill="#d97706"/><circle cx="18" cy="9" r="0.8" fill="#d97706"/><circle cx="18" cy="15" r="0.8" fill="#d97706"/></svg>';
+                            } elseif (str_contains($prodName, 'fudgee') || str_contains($prodName, 'cake')) {
+                                $iconBg = '#faf5ff';
+                                $iconBorder = '#e9d5ff';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="3" fill="#6b21a8" fill-opacity="0.2"/><path d="M5 10c2-1 3 1 5 0s3-1 5 0 3-1 4 0" stroke="#7e22ce" stroke-width="1.6"/><path d="M5 14c2-1 3 1 5 0s3-1 5 0 3-1 4 0" stroke="#9333ea" stroke-width="1.4"/><line x1="4" y1="12" x2="20" y2="12" stroke="#a855f7" stroke-width="0.8" stroke-dasharray="2 2"/></svg>';
+                            } elseif (str_contains($prodName, 'noodle') || str_contains($prodName, 'cup') || str_contains($prodName, 'space')) {
+                                $iconBg = '#faf5ff';
+                                $iconBorder = '#e9d5ff';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8l1.5 11a2 2 0 0 0 2 1.8h5a2 2 0 0 0 2-1.8L18 8" fill="#7c3aed" fill-opacity="0.2"/><ellipse cx="12" cy="8" rx="6" ry="2" fill="#ddd6fe" stroke="#6d28d9"/><line x1="7.5" y1="13" x2="16.5" y2="13" stroke="#8b5cf6" stroke-width="1.2"/><path d="M9 5c0-1.5 1-2 0-3" stroke="#8b5cf6" stroke-width="1.4" stroke-linecap="round"/><path d="M12 5.5c0-1.5 1-2.5 0-3.5" stroke="#7c3aed" stroke-width="1.4" stroke-linecap="round"/><path d="M15 5c0-1.5 1-2 0-3" stroke="#8b5cf6" stroke-width="1.4" stroke-linecap="round"/></svg>';
+                            } else {
+                                $iconBg = '#f1f5f9';
+                                $iconBorder = '#cbd5e1';
+                                $svgContent = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" fill="#64748b" fill-opacity="0.15"/><path d="M3 9h18M9 21V9"/></svg>';
+                            }
                         @endphp
                         <div class="col-6 col-sm-4 col-md-4 col-xl-3">
-                            <div class="product-card p-3 shadow-sm {{ $isUnavailable ? 'disabled' : '' }}"
-                                 @if (!$isUnavailable) wire:click="addToCart({{ $p->product_id }})" onclick="window.playScannerBeep && window.playScannerBeep()" @endif
-                                 title="{{ $isUnavailable ? 'Unavailable or Out of Stock' : 'Click to add to cart' }}">
+                            <div class="product-card p-3 shadow-sm h-100 d-flex flex-column justify-content-between {{ $isUnavailable ? 'disabled opacity-75' : '' }}"
+                                 @if (!$isUnavailable) wire:click="addToCart({{ $p->id }})" onclick="window.playScannerBeep && window.playScannerBeep()" @endif
+                                 title="{{ $isUnavailable ? 'Unavailable or Out of Stock' : 'Click to add to cart' }}"
+                                 style="cursor: {{ $isUnavailable ? 'not-allowed' : 'pointer' }}; border-radius: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease; min-height: 195px;">
                                 <div>
-                                    <div class="d-flex justify-content-between align-items-start mb-1 gap-1">
-                                        <span class="badge badge-neutral text-truncate" style="max-width: 90px; font-size: 0.7rem;">
-                                            {{ $p->category->category_name ?? 'General' }}
+                                    <!-- Card Header: Category & Live Warehouse Stock Badge -->
+                                    <div class="d-flex justify-content-between align-items-center mb-2 gap-1 flex-nowrap">
+                                        <span class="badge border small px-2 py-1 fw-semibold flex-shrink-0" 
+                                              style="font-size: 0.68rem; background: #f8fafc; color: #475569; border-color: #e2e8f0; white-space: nowrap;">
+                                            {{ $shortCat }}
                                         </span>
                                         @if (!$p->is_available)
-                                            <span class="badge bg-light text-muted border small">Unavailable</span>
+                                            <span class="badge bg-secondary text-white small flex-shrink-0" style="font-size: 0.65rem;">Unavailable</span>
                                         @elseif ($p->stock_qty <= 0)
-                                            <span class="badge bg-light text-muted border small">Out of Stock</span>
+                                            <span class="badge bg-danger text-white small fw-bold px-2 py-1 flex-shrink-0" style="font-size: 0.65rem;">SOLD OUT</span>
                                         @elseif ($p->stock_qty <= 5)
-                                            <span class="badge badge-danger-subtle small fw-semibold" title="Critical low stock">
-                                                {{ $p->stock_qty }} left
+                                            <span class="badge bg-danger-subtle text-danger border border-danger small fw-bold flex-shrink-0" style="font-size: 0.65rem;" title="Critical low stock">
+                                              <i class="bi bi-fire"></i> {{ $p->stock_qty }} left
                                             </span>
                                         @elseif ($p->stock_qty <= 10)
-                                            <span class="badge badge-warning-subtle small fw-semibold" title="Low stock warning">
-                                                Low: {{ $p->stock_qty }}
+                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning small fw-semibold flex-shrink-0" style="font-size: 0.65rem;" title="Low stock warning">
+                                              <i class="bi bi-clock-history"></i> Low: {{ $p->stock_qty }}
                                             </span>
                                         @else
-                                            <span class="text-muted small" style="font-size: 0.72rem;">
-                                                Stock: {{ $p->stock_qty }}
+                                            <span class="badge bg-success-subtle text-success small flex-shrink-0" style="font-size: 0.65rem;">
+                                                <i class="bi bi-box-seam me-1"></i>Stock: {{ $p->stock_qty }}
                                             </span>
                                         @endif
                                     </div>
 
-                                    <h6 class="fw-semibold text-dark text-truncate-2 mb-2" style="font-size: 0.92rem; min-height: 2.3em; line-height: 1.25;">
-                                        {{ $p->product_name }}
-                                    </h6>
+                                    <!-- Professional Vector Product Graphic & Details -->
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" 
+                                             style="width: 44px; height: 44px; background: {{ $iconBg }}; border: 1.5px solid {{ $iconBorder }};">
+                                            {!! $svgContent !!}
+                                        </div>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <h6 class="fw-bold text-dark text-truncate-2 mb-1" style="font-size: 0.88rem; min-height: 2.3em; line-height: 1.25;" title="{{ $p->name ?? $p->product_name }}">
+                                                {{ $p->name ?? $p->product_name }}
+                                            </h6>
+                                            @if (!empty($p->inventoryProduct->sku))
+                                                <span class="badge bg-light text-muted border py-0 px-1.5" style="font-size: 0.65rem; font-family: monospace;">{{ $p->inventoryProduct->sku }}</span>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
-                                    <span class="product-card-price">₱{{ number_format($p->price, 2) }}</span>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto">
+                                    <div>
+                                        <span class="text-muted d-block" style="font-size: 0.62rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.04em;">Price</span>
+                                        <span class="product-card-price text-dark fw-bold fs-6">₱{{ number_format($p->price, 2) }}</span>
+                                    </div>
                                     <button type="button" 
-                                            class="btn btn-sm btn-outline-primary rounded-circle d-flex align-items-center justify-content-center p-0" 
-                                            style="width: 28px; height: 28px;" 
+                                            wire:click.stop="addToCart({{ $p->id }})"
+                                            class="btn btn-sm {{ $isUnavailable ? 'btn-secondary' : 'btn-primary' }} rounded-pill px-3 py-1.5 d-flex align-items-center gap-1 shadow-none" 
+                                            style="font-size: 0.78rem; font-weight: 600;"
                                             {{ $isUnavailable ? 'disabled' : '' }}>
-                                        <i class="bi bi-plus-lg"></i>
+                                        <i class="bi bi-plus-lg"></i> Add
                                     </button>
                                 </div>
                             </div>

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict yy9bjZCiWub0ai98i8pkcSL1OBekTgvA5IaCgcxYDOTNWKlkKpWN5ljeo9dsYnM
+\restrict rMGT9Bt1VyH4bQ6CXm7391mgZHWcLP4bCN85Krwefuqb6Ou8kX1WZCbbVW3Edj5
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -19,114 +19,6 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-ALTER TABLE IF EXISTS ONLY inventory.users DROP CONSTRAINT IF EXISTS users_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.stock_movements DROP CONSTRAINT IF EXISTS stock_movements_product_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.stock_movements DROP CONSTRAINT IF EXISTS stock_movements_performed_by_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_orders DROP CONSTRAINT IF EXISTS purchase_orders_supplier_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_orders DROP CONSTRAINT IF EXISTS purchase_orders_created_by_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_order_items DROP CONSTRAINT IF EXISTS purchase_order_items_purchase_order_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_order_items DROP CONSTRAINT IF EXISTS purchase_order_items_product_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.products DROP CONSTRAINT IF EXISTS products_supplier_id_fkey;
-ALTER TABLE IF EXISTS ONLY inventory.products DROP CONSTRAINT IF EXISTS products_category_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.users DROP CONSTRAINT IF EXISTS users_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.positions DROP CONSTRAINT IF EXISTS positions_department_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.payroll DROP CONSTRAINT IF EXISTS payroll_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.leave_requests DROP CONSTRAINT IF EXISTS leave_requests_leave_type_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.leave_requests DROP CONSTRAINT IF EXISTS leave_requests_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.leave_requests DROP CONSTRAINT IF EXISTS leave_requests_approved_by_fkey;
-ALTER TABLE IF EXISTS ONLY eis.employees DROP CONSTRAINT IF EXISTS employees_position_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.employees DROP CONSTRAINT IF EXISTS employees_department_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.emergency_contacts DROP CONSTRAINT IF EXISTS emergency_contacts_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY eis.attendance DROP CONSTRAINT IF EXISTS attendance_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.users DROP CONSTRAINT IF EXISTS users_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.shifts DROP CONSTRAINT IF EXISTS shifts_cashier_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.sales DROP CONSTRAINT IF EXISTS sales_voided_by_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.sales DROP CONSTRAINT IF EXISTS sales_shift_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.sales DROP CONSTRAINT IF EXISTS sales_cashier_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.sale_items DROP CONSTRAINT IF EXISTS sale_items_sale_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.sale_items DROP CONSTRAINT IF EXISTS sale_items_menu_item_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.payments DROP CONSTRAINT IF EXISTS payments_sale_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.menu_items DROP CONSTRAINT IF EXISTS menu_items_product_id_fkey;
-ALTER TABLE IF EXISTS ONLY canteen.menu_items DROP CONSTRAINT IF EXISTS menu_items_category_id_fkey;
-DROP INDEX IF EXISTS inventory.idx_products_category;
-DROP INDEX IF EXISTS inventory.idx_movements_product;
-DROP INDEX IF EXISTS canteen.one_open_shift_per_cashier;
-DROP INDEX IF EXISTS canteen.idx_sales_sold_at;
-DROP INDEX IF EXISTS canteen.idx_sales_cashier;
-DROP INDEX IF EXISTS canteen.idx_sale_items_sale;
-ALTER TABLE IF EXISTS ONLY inventory.users DROP CONSTRAINT IF EXISTS users_username_key;
-ALTER TABLE IF EXISTS ONLY inventory.users DROP CONSTRAINT IF EXISTS users_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.users DROP CONSTRAINT IF EXISTS users_employee_id_key;
-ALTER TABLE IF EXISTS ONLY inventory.suppliers DROP CONSTRAINT IF EXISTS suppliers_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.suppliers DROP CONSTRAINT IF EXISTS suppliers_name_key;
-ALTER TABLE IF EXISTS ONLY inventory.stock_movements DROP CONSTRAINT IF EXISTS stock_movements_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_orders DROP CONSTRAINT IF EXISTS purchase_orders_po_number_key;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_orders DROP CONSTRAINT IF EXISTS purchase_orders_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_order_items DROP CONSTRAINT IF EXISTS purchase_order_items_purchase_order_id_product_id_key;
-ALTER TABLE IF EXISTS ONLY inventory.purchase_order_items DROP CONSTRAINT IF EXISTS purchase_order_items_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.products DROP CONSTRAINT IF EXISTS products_sku_key;
-ALTER TABLE IF EXISTS ONLY inventory.products DROP CONSTRAINT IF EXISTS products_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.products DROP CONSTRAINT IF EXISTS products_barcode_key;
-ALTER TABLE IF EXISTS ONLY inventory.categories DROP CONSTRAINT IF EXISTS categories_pkey;
-ALTER TABLE IF EXISTS ONLY inventory.categories DROP CONSTRAINT IF EXISTS categories_name_key;
-ALTER TABLE IF EXISTS ONLY eis.users DROP CONSTRAINT IF EXISTS users_username_key;
-ALTER TABLE IF EXISTS ONLY eis.users DROP CONSTRAINT IF EXISTS users_pkey;
-ALTER TABLE IF EXISTS ONLY eis.users DROP CONSTRAINT IF EXISTS users_employee_id_key;
-ALTER TABLE IF EXISTS ONLY eis.positions DROP CONSTRAINT IF EXISTS positions_pkey;
-ALTER TABLE IF EXISTS ONLY eis.positions DROP CONSTRAINT IF EXISTS positions_department_id_title_key;
-ALTER TABLE IF EXISTS ONLY eis.payroll DROP CONSTRAINT IF EXISTS payroll_pkey;
-ALTER TABLE IF EXISTS ONLY eis.payroll DROP CONSTRAINT IF EXISTS payroll_employee_id_period_start_period_end_key;
-ALTER TABLE IF EXISTS ONLY eis.leave_types DROP CONSTRAINT IF EXISTS leave_types_pkey;
-ALTER TABLE IF EXISTS ONLY eis.leave_types DROP CONSTRAINT IF EXISTS leave_types_name_key;
-ALTER TABLE IF EXISTS ONLY eis.leave_requests DROP CONSTRAINT IF EXISTS leave_requests_pkey;
-ALTER TABLE IF EXISTS ONLY eis.employees DROP CONSTRAINT IF EXISTS employees_pkey;
-ALTER TABLE IF EXISTS ONLY eis.employees DROP CONSTRAINT IF EXISTS employees_employee_no_key;
-ALTER TABLE IF EXISTS ONLY eis.employees DROP CONSTRAINT IF EXISTS employees_email_key;
-ALTER TABLE IF EXISTS ONLY eis.emergency_contacts DROP CONSTRAINT IF EXISTS emergency_contacts_pkey;
-ALTER TABLE IF EXISTS ONLY eis.departments DROP CONSTRAINT IF EXISTS departments_pkey;
-ALTER TABLE IF EXISTS ONLY eis.departments DROP CONSTRAINT IF EXISTS departments_name_key;
-ALTER TABLE IF EXISTS ONLY eis.attendance DROP CONSTRAINT IF EXISTS attendance_pkey;
-ALTER TABLE IF EXISTS ONLY eis.attendance DROP CONSTRAINT IF EXISTS attendance_employee_id_work_date_key;
-ALTER TABLE IF EXISTS ONLY canteen.users DROP CONSTRAINT IF EXISTS users_username_key;
-ALTER TABLE IF EXISTS ONLY canteen.users DROP CONSTRAINT IF EXISTS users_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.users DROP CONSTRAINT IF EXISTS users_employee_id_key;
-ALTER TABLE IF EXISTS ONLY canteen.shifts DROP CONSTRAINT IF EXISTS shifts_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.sales DROP CONSTRAINT IF EXISTS sales_receipt_no_key;
-ALTER TABLE IF EXISTS ONLY canteen.sales DROP CONSTRAINT IF EXISTS sales_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.sale_items DROP CONSTRAINT IF EXISTS sale_items_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.payments DROP CONSTRAINT IF EXISTS payments_sale_id_key;
-ALTER TABLE IF EXISTS ONLY canteen.payments DROP CONSTRAINT IF EXISTS payments_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.menu_items DROP CONSTRAINT IF EXISTS menu_items_product_id_key;
-ALTER TABLE IF EXISTS ONLY canteen.menu_items DROP CONSTRAINT IF EXISTS menu_items_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.menu_categories DROP CONSTRAINT IF EXISTS menu_categories_pkey;
-ALTER TABLE IF EXISTS ONLY canteen.menu_categories DROP CONSTRAINT IF EXISTS menu_categories_name_key;
-DROP TABLE IF EXISTS inventory.users;
-DROP TABLE IF EXISTS inventory.suppliers;
-DROP TABLE IF EXISTS inventory.stock_movements;
-DROP TABLE IF EXISTS inventory.purchase_orders;
-DROP TABLE IF EXISTS inventory.purchase_order_items;
-DROP TABLE IF EXISTS inventory.products;
-DROP TABLE IF EXISTS inventory.categories;
-DROP TABLE IF EXISTS eis.users;
-DROP TABLE IF EXISTS eis.positions;
-DROP TABLE IF EXISTS eis.payroll;
-DROP TABLE IF EXISTS eis.leave_types;
-DROP TABLE IF EXISTS eis.leave_requests;
-DROP TABLE IF EXISTS eis.employees;
-DROP TABLE IF EXISTS eis.emergency_contacts;
-DROP TABLE IF EXISTS eis.departments;
-DROP TABLE IF EXISTS eis.attendance;
-DROP TABLE IF EXISTS canteen.users;
-DROP TABLE IF EXISTS canteen.shifts;
-DROP TABLE IF EXISTS canteen.sales;
-DROP TABLE IF EXISTS canteen.sale_items;
-DROP TABLE IF EXISTS canteen.payments;
-DROP TABLE IF EXISTS canteen.menu_items;
-DROP TABLE IF EXISTS canteen.menu_categories;
-DROP FUNCTION IF EXISTS inventory.canteen_stock_change(p_product_id bigint, p_change integer, p_sale_id bigint, p_reason text);
-DROP SCHEMA IF EXISTS inventory;
-DROP SCHEMA IF EXISTS eis;
-DROP SCHEMA IF EXISTS canteen;
 --
 -- Name: canteen; Type: SCHEMA; Schema: -; Owner: canteen_user
 --
@@ -1052,6 +944,10 @@ COPY canteen.payments (id, sale_id, method, amount_tendered, change_given, refer
 15	15	cash	1320.00	0.00	\N	2026-11-28 15:13:00	2026-11-28 15:13:00	2026-11-28 15:13:00
 16	16	cash	50.00	6.00	\N	2026-11-28 15:24:47	2026-11-28 15:24:47	2026-11-28 15:24:47
 17	17	cash	100.00	40.00	\N	2026-11-28 15:24:47	2026-11-28 15:24:47	2026-11-28 15:24:47
+18	18	cash	220.00	0.00	\N	2026-11-28 15:27:40	2026-11-28 15:27:40	2026-11-28 15:27:40
+19	19	cash	66.00	0.00	\N	2026-11-28 15:28:09	2026-11-28 15:28:09	2026-11-28 15:28:09
+20	20	cash	825.00	0.00	\N	2026-11-28 15:57:02	2026-11-28 15:57:02	2026-11-28 15:57:02
+21	21	cash	150.00	0.00	\N	2026-11-28 15:57:58	2026-11-28 15:57:58	2026-11-28 15:57:58
 \.
 
 
@@ -1083,6 +979,10 @@ COPY canteen.sale_items (id, sale_id, menu_item_id, item_name, unit_price, quant
 21	15	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	60	2026-11-28 15:13:00	2026-11-28 15:13:00
 22	16	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	2	2026-11-28 15:24:47	2026-11-28 15:24:47
 23	17	5	Oishi Prawn Crackers (Original 60g)	20.00	3	2026-11-28 15:24:47	2026-11-28 15:24:47
+24	18	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	10	2026-11-28 15:27:40	2026-11-28 15:27:40
+25	19	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	3	2026-11-28 15:28:09	2026-11-28 15:28:09
+26	20	1	Bottled Mineral Water 500ml	15.00	55	2026-11-28 15:57:02	2026-11-28 15:57:02
+27	21	1	Bottled Mineral Water 500ml	15.00	10	2026-11-28 15:57:58	2026-11-28 15:57:58
 \.
 
 
@@ -1108,6 +1008,10 @@ COPY canteen.sales (id, receipt_no, shift_id, cashier_id, order_type, subtotal, 
 15	RCP-20261128-0009	1	1	dine_in	1320.00	0.00	completed	Walk-in Customer	2026-11-28 15:13:00	\N	\N	\N	2026-11-28 15:13:00	2026-11-28 15:13:00
 16	RCP-20261128-0010	3	14	dine_in	44.00	0.00	completed	Test Mang Juan Buyer	2026-11-28 15:24:47	\N	\N	\N	2026-11-28 15:24:47	2026-11-28 15:24:47
 17	RCP-20261128-0011	3	14	dine_in	60.00	0.00	completed	Test Oishi Buyer	2026-11-28 15:24:47	\N	\N	\N	2026-11-28 15:24:47	2026-11-28 15:24:47
+18	RCP-20261128-0012	1	1	dine_in	220.00	0.00	completed	Walk-in Customer	2026-11-28 15:27:40	\N	\N	\N	2026-11-28 15:27:40	2026-11-28 15:27:40
+19	RCP-20261128-0013	1	1	dine_in	66.00	0.00	completed	Walk-in Customer	2026-11-28 15:28:09	\N	\N	\N	2026-11-28 15:28:09	2026-11-28 15:28:09
+20	RCP-20261128-0014	1	1	dine_in	825.00	0.00	completed	Walk-in Customer	2026-11-28 15:57:02	\N	\N	\N	2026-11-28 15:57:02	2026-11-28 15:57:02
+21	RCP-20261128-0015	1	1	dine_in	150.00	0.00	completed	Walk-in Customer	2026-11-28 15:57:58	\N	\N	\N	2026-11-28 15:57:58	2026-11-28 15:57:58
 \.
 
 
@@ -1133,7 +1037,7 @@ COPY canteen.users (id, employee_id, name, username, password, role, is_active, 
 7	16	Manon-og, Maiah Reva B.	mmanonog	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 1	1	Admin Cashier	admin@school.com	$2y$12$1xx454tkWF73K9WsthboJuExuDEQtNiUFiPfRSfKjKAlXMCGEnWL6	admin	t	2026-11-28 14:33:16	2026-11-19 11:11:08.790064	2026-11-28 14:33:16
 4	13	Pescante, Christal Pearl F.	cpescante	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	2026-11-28 14:33:16	2026-11-20 14:23:08	2026-11-28 14:33:16
-2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 15:03:39	2026-11-20 14:10:38	2026-11-28 15:03:39
+2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 15:59:58	2026-11-20 14:10:38	2026-11-28 15:59:58
 \.
 
 
@@ -1261,15 +1165,15 @@ COPY inventory.products (id, sku, barcode, name, description, category_id, suppl
 8	BEV-003	\N	Royal Tru-Orange 330ml (Can)	\N	1	4	can	18.00	25.00	40	10	active	2026-11-19 11:14:04.963892	2026-11-28 15:11:50
 9	BEV-004	\N	Sprite Lemon-Lime 330ml (Can)	\N	1	5	can	18.00	25.00	35	10	active	2026-11-19 11:14:04.964248	2026-11-20 14:05:25
 10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
-11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	30	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:12:19
 12	SWT-001	\N	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	5	5	pack	8.00	12.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
 13	SPC-001	\N	Nissin Cup Noodles Beef (Space Quick Food)	Instant astronaut-style hot beef noodles in cup	4	1	cup	25.00	35.00	25	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
-5	SNK-002	\N	Mang Juan Chicharon (Espesyal Suka't Sili)	\N	2	1	pack	15.00	22.00	43	10	active	2026-11-19 11:14:04.962669	2026-11-28 15:24:47
 6	SNK-003	\N	Oishi Prawn Crackers (Original 60g)	\N	2	1	pack	14.00	20.00	37	10	active	2026-11-19 11:14:04.963086	2026-11-28 15:24:47
-1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	50	10	active	2026-11-13 14:05:05.789571	2026-11-28 14:52:10
+5	SNK-002	\N	Mang Juan Chicharon (Espesyal Suka't Sili)	\N	2	1	pack	15.00	22.00	30	10	active	2026-11-19 11:14:04.962669	2026-11-28 15:28:09
 2	SNK-001	\N	Piattos Cheese Flavored Potato Crisps	\N	2	2	pack	18.00	25.00	40	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
 4	BIS-001	\N	SkyFlakes Crackers (Pack)	\N	3	1	pack	6.00	10.00	50	10	active	2026-11-19 11:14:04.957862	2026-11-28 15:13:00
 7	BEV-002	\N	Coca-Cola Original 330ml (Can)	\N	1	3	can	18.00	25.00	45	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
+11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	30	100	active	2026-11-28 14:18:29.07805	2026-11-28 15:39:51
+1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	90	10	active	2026-11-13 14:05:05.789571	2026-11-28 15:57:58
 \.
 
 
@@ -1322,6 +1226,11 @@ COPY inventory.stock_movements (id, product_id, movement_type, quantity, referen
 24	4	out	-60	canteen_sale	15	POS Sale #RCP-20261128-0009	1	2026-11-28 15:13:00
 25	5	out	-2	canteen_sale	16	POS Sale #RCP-20261128-0010	1	2026-11-28 15:24:47
 26	6	out	-3	canteen_sale	17	POS Sale #RCP-20261128-0011	1	2026-11-28 15:24:47
+27	5	out	-10	canteen_sale	18	POS Sale #RCP-20261128-0012	1	2026-11-28 15:27:40
+28	5	out	-3	canteen_sale	19	POS Sale #RCP-20261128-0013	1	2026-11-28 15:28:09
+37	1	out	-55	canteen_sale	20	POS Sale #RCP-20261128-0014	1	2026-11-28 15:57:02
+38	1	in	100	manual	\N	dhsdf	2	2026-11-28 15:57:36
+39	1	out	-10	canteen_sale	21	POS Sale #RCP-20261128-0015	1	2026-11-28 15:57:58
 \.
 
 
@@ -1370,21 +1279,21 @@ SELECT pg_catalog.setval('canteen.menu_items_id_seq', 12, true);
 -- Name: payments_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.payments_id_seq', 17, true);
+SELECT pg_catalog.setval('canteen.payments_id_seq', 21, true);
 
 
 --
 -- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sale_items_id_seq', 23, true);
+SELECT pg_catalog.setval('canteen.sale_items_id_seq', 27, true);
 
 
 --
 -- Name: sales_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sales_id_seq', 17, true);
+SELECT pg_catalog.setval('canteen.sales_id_seq', 21, true);
 
 
 --
@@ -1475,35 +1384,35 @@ SELECT pg_catalog.setval('inventory.categories_id_seq', 5, true);
 -- Name: products_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.products_id_seq', 13, true);
+SELECT pg_catalog.setval('inventory.products_id_seq', 17, true);
 
 
 --
 -- Name: purchase_order_items_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.purchase_order_items_id_seq', 2, true);
+SELECT pg_catalog.setval('inventory.purchase_order_items_id_seq', 5, true);
 
 
 --
 -- Name: purchase_orders_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.purchase_orders_id_seq', 1, true);
+SELECT pg_catalog.setval('inventory.purchase_orders_id_seq', 4, true);
 
 
 --
 -- Name: stock_movements_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 26, true);
+SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 39, true);
 
 
 --
 -- Name: suppliers_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.suppliers_id_seq', 5, true);
+SELECT pg_catalog.setval('inventory.suppliers_id_seq', 8, true);
 
 
 --
@@ -2318,5 +2227,5 @@ ALTER DEFAULT PRIVILEGES FOR ROLE inventory_user IN SCHEMA inventory GRANT SELEC
 -- PostgreSQL database dump complete
 --
 
-\unrestrict yy9bjZCiWub0ai98i8pkcSL1OBekTgvA5IaCgcxYDOTNWKlkKpWN5ljeo9dsYnM
+\unrestrict rMGT9Bt1VyH4bQ6CXm7391mgZHWcLP4bCN85Krwefuqb6Ou8kX1WZCbbVW3Edj5
 

@@ -52,8 +52,10 @@ class AuthController extends Controller
                 ]);
         }
 
+        $remember = $request->boolean('remember');
+
         // Attempt login
-        if (Auth::attempt($request->only('username', 'password'))) {
+        if (Auth::attempt($request->only('username', 'password'), $remember)) {
             // Guard: Disallow Canteen users on Inventory System
             if (!method_exists(Auth::user(), 'isInventoryUser') || !Auth::user()->isInventoryUser()) {
                 Auth::logout();
