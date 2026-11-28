@@ -273,6 +273,14 @@
         </div>
     @endif
 
+    @if (session('info'))
+        <div class="alert alert-info alert-dismissible fade show shadow-sm border-0 mb-3 text-white d-flex align-items-center gap-2" style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3) !important; border-radius: 10px;" role="alert">
+            <i class="bi bi-info-circle-fill text-info fs-5"></i>
+            <div class="small fw-semibold">{{ session('info') }}</div>
+            <button type="button" class="btn-close btn-close-white shadow-none ms-auto" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     @if (session('error'))
         <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 mb-3 text-white d-flex align-items-center gap-2" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3) !important; border-radius: 10px;" role="alert">
             <i class="bi bi-exclamation-triangle-fill text-danger fs-5"></i>
@@ -402,6 +410,13 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+    // Reload if restored from browser Back/Forward cache so CSRF token is never stale
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
     // Password visibility toggle
     document.addEventListener('DOMContentLoaded', function () {
         const toggleBtn = document.getElementById('togglePasswordBtn');
