@@ -83,47 +83,94 @@
         .input-group-custom {
             position: relative;
             display: flex;
-            align-items: center;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 10px;
+            align-items: stretch;
+            background: #1e293b;
+            border: 1.5px solid #334155;
+            border-radius: 12px;
+            height: 48px;
+            overflow: hidden;
             transition: all 0.2s ease;
+        }
+
+        .input-group-custom:hover {
+            border-color: #475569;
         }
 
         .input-group-custom:focus-within {
             border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+            background: #1e293b;
         }
 
         .input-icon {
-            padding: 0 0.85rem;
-            color: #64748b;
-            font-size: 1rem;
             display: flex;
             align-items: center;
+            justify-content: center;
+            width: 44px;
+            min-width: 44px;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            background: transparent;
+            pointer-events: none;
+            user-select: none;
         }
 
         .form-control-custom {
-            background: transparent !important;
-            border: none !important;
-            color: #f8fafc !important;
-            padding: 0.75rem 0.5rem 0.75rem 0;
-            font-size: 0.9rem;
+            flex: 1 1 auto;
             width: 100%;
-            outline: none;
+            height: 100%;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            color: #f8fafc !important;
+            font-size: 0.92rem;
+            font-family: inherit;
+            line-height: normal;
+            padding: 0 1rem 0 0;
         }
 
         .form-control-custom::placeholder {
-            color: #475569;
+            color: #64748b !important;
+            opacity: 1;
+        }
+
+        /* Defeat Chrome / Edge / Safari / Webkit Autofill White Rectangle */
+        .form-control-custom:-webkit-autofill,
+        .form-control-custom:-webkit-autofill:hover,
+        .form-control-custom:-webkit-autofill:focus,
+        .form-control-custom:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            caret-color: #f8fafc !important;
+            border-radius: 0 !important;
+            transition: background-color 50000s ease-in-out 0s !important;
+        }
+
+        /* Firefox Autofill fix */
+        .form-control-custom:-moz-autofill,
+        .form-control-custom:-moz-autofill:hover,
+        .form-control-custom:-moz-autofill:focus {
+            box-shadow: 0 0 0 1000px #1e293b inset !important;
+            -moz-text-fill-color: #f8fafc !important;
+            border-radius: 0 !important;
         }
 
         .password-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            min-width: 44px;
+            height: 100%;
             background: transparent;
             border: none;
-            color: #64748b;
-            padding: 0 0.85rem;
+            color: #94a3b8;
+            font-size: 1.05rem;
             cursor: pointer;
-            transition: color 0.15s;
+            transition: color 0.15s ease;
+            padding: 0;
         }
 
         .password-toggle:hover {
