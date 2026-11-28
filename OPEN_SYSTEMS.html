@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Requirements - System Launcher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header .logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .card-canteen::before {
+            background: linear-gradient(90deg, #f59e0b, #f97316);
+        }
+
+        .card-inventory::before {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        }
+
+        .card:hover {
+            border-color: #64748b;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .desc {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card .url {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #60a5fa;
+        }
+
+        .card .url .arrow {
+            transition: transform 0.2s;
+        }
+
+        .card:hover .url .arrow {
+            transform: translateX(4px);
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ef4444;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.online {
+            background: #22c55e;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+        }
+
+        .features {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .features h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .feature-item .check {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #475569;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 640px) {
+            .cards { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">ITEL-4A Final Requirements</span>
+            <div class="logo">🏫</div>
+            <h1>Centralized School System</h1>
+            <p>Canteen POS &amp; Inventory Management — Unified on PostgreSQL</p>
+        </div>
+
+        <div class="cards">
+            <!-- Canteen POS Card -->
+            <a class="card card-canteen" href="http://127.0.0.1:8000" target="_blank" id="card-canteen">
+                <div class="status-bar">
+                    <div class="status-dot" id="status-canteen"></div>
+                    <span class="status-text" id="status-text-canteen">Checking...</span>
+                </div>
+                <div class="icon">🍽️</div>
+                <h2>Canteen POS</h2>
+                <div class="desc">
+                    Point-of-Sale terminal for cashiers. Dine-in &amp; take-out orders,
+                    student/senior discounts, real-time inventory stock checks, and receipt printing.
+                </div>
+                <div class="url">
+                    <span>http://127.0.0.1:8000</span>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+
+            <!-- Inventory System Card -->
+            <a class="card card-inventory" href="http://127.0.0.1:8001" target="_blank" id="card-inventory">
+                <div class="status-bar">
+                    <div class="status-dot" id="status-inventory"></div>
+                    <span class="status-text" id="status-text-inventory">Checking...</span>
+                </div>
+                <div class="icon">📦</div>
+                <h2>Inventory System</h2>
+                <div class="desc">
+                    Warehouse management for stock control. Product management, stock movements,
+                    purchase orders, supplier tracking, and low-stock alerts.
+                </div>
+                <div class="url">
+                    <span>http://127.0.0.1:8001</span>
+                    <span class="arrow">→</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="features">
+            <h3>⚙️ System Features</h3>
+            <div class="feature-grid">
+                <div class="feature-item"><span class="check">✓</span> Centralized PostgreSQL Database</div>
+                <div class="feature-item"><span class="check">✓</span> Real-time Stock Synchronization</div>
+                <div class="feature-item"><span class="check">✓</span> Dine-In / Take-Out Toggle</div>
+                <div class="feature-item"><span class="check">✓</span> Student &amp; Senior 20% Discount</div>
+                <div class="feature-item"><span class="check">✓</span> Cash &amp; GCash Payment</div>
+                <div class="feature-item"><span class="check">✓</span> Printable Thermal Receipts</div>
+                <div class="feature-item"><span class="check">✓</span> Sales Reports &amp; Analytics</div>
+                <div class="feature-item"><span class="check">✓</span> Role-Based Authentication</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Built with Laravel 11 • Livewire 3 • PostgreSQL 18 • Bootstrap 5</p>
+            <p style="margin-top: 0.3rem;">ITEL-4A — School Centralized System © 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-check server status on page load
+        async function checkServer(url, dotId, textId) {
+            const dot = document.getElementById(dotId);
+            const text = document.getElementById(textId);
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 3000);
+                await fetch(url, { mode: 'no-cors', signal: controller.signal });
+                clearTimeout(timeout);
+                dot.classList.add('online');
+                text.textContent = 'Online';
+                text.style.color = '#22c55e';
+            } catch (e) {
+                dot.classList.remove('online');
+                text.textContent = 'Offline — Run START_ALL_SYSTEMS.bat';
+                text.style.color = '#ef4444';
+            }
+        }
+
+        checkServer('http://127.0.0.1:8000', 'status-canteen', 'status-text-canteen');
+        checkServer('http://127.0.0.1:8001', 'status-inventory', 'status-text-inventory');
+
+        // Re-check every 10 seconds
+        setInterval(() => {
+            checkServer('http://127.0.0.1:8000', 'status-canteen', 'status-text-canteen');
+            checkServer('http://127.0.0.1:8001', 'status-inventory', 'status-text-inventory');
+        }, 10000);
+    </script>
+</body>
+</html>

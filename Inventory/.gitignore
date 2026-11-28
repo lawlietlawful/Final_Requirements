@@ -1,0 +1,6 @@
+/.env
+/storage/*.key
+legacy_node_backup/node_modules/
+node_modules/
+npm-debug.log
+yarn-error.log

@@ -1,0 +1,39 @@
+# ===== Unified Final_Requirements .gitignore =====
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+.fleet/
+*.swp
+*.swo
+
+# Node
+node_modules/
+
+# Laravel caches (both projects)
+canteen_pos/storage/framework/cache/data/*
+canteen_pos/storage/framework/sessions/*
+canteen_pos/storage/framework/views/*
+canteen_pos/storage/logs/*
+canteen_pos/bootstrap/cache/*
+Inventory/storage/framework/cache/data/*
+Inventory/storage/framework/sessions/*
+Inventory/storage/framework/views/*
+Inventory/storage/logs/*
+Inventory/bootstrap/cache/*
+
+# Keep gitkeep files
+!**/.gitignore
+!**/.gitkeep
+
+# Environment files (use .env.example instead)
+canteen_pos/.env
+Inventory/.env
+
+# PHP Unit
+.phpunit.cache
+.phpunit.result.cache
