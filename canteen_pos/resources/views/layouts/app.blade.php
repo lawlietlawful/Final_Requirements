@@ -32,7 +32,7 @@
 <!-- Main Executive Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark main-navbar sticky-top">
     <div class="container-fluid px-3 px-lg-4">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('dashboard') }}">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ strtolower(Auth::user()->role ?? '') === 'admin' ? route('dashboard') : route('pos') }}">
             <span class="brand-mark">
                 <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
                     <rect width="64" height="64" rx="14" fill="#0f172a"/>
@@ -92,7 +92,9 @@
                     <div class="d-flex flex-column text-start lh-1">
                         <div class="d-flex align-items-center gap-1">
                             <span class="fw-semibold small text-white">{{ Auth::user()->name }}</span>
-                            <span class="badge bg-success-subtle text-success" style="font-size: 0.6rem;">CANTEEN</span>
+                            <span class="badge {{ strtolower(Auth::user()->role ?? '') === 'admin' ? 'bg-primary text-white' : 'bg-success text-white' }}" style="font-size: 0.6rem; letter-spacing: 0.05em;">
+                                {{ strtoupper(Auth::user()->role ?? 'CASHIER') }}
+                            </span>
                         </div>
                         <span style="font-size: 0.68rem; color: #94a3b8;">{{ Auth::user()->idno }} &bull; {{ ucfirst(Auth::user()->role) }}</span>
                     </div>

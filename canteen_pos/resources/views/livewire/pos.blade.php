@@ -89,19 +89,58 @@
                             $isUnavailable = (!$p->is_available || $p->stock_qty <= 0);
                             $catName = strtolower($p->category->name ?? $p->category->category_name ?? '');
                             $prodName = strtolower($p->name ?? $p->product_name ?? '');
-                            $foodEmoji = '🍟';
-                            if (str_contains($prodName, 'water') || str_contains($catName, 'water')) {
-                                $foodEmoji = '💧';
-                            } elseif (str_contains($prodName, 'coke') || str_contains($prodName, 'royal') || str_contains($prodName, 'sprite') || str_contains($catName, 'soda') || str_contains($catName, 'drink') || str_contains($catName, 'beverage')) {
-                                $foodEmoji = '🥤';
-                            } elseif (str_contains($prodName, 'skyflakes') || str_contains($prodName, 'biscuit') || str_contains($prodName, 'cracker') || str_contains($catName, 'biscuit')) {
-                                $foodEmoji = '🍪';
-                            } elseif (str_contains($prodName, 'fudgee') || str_contains($prodName, 'cake') || str_contains($catName, 'sweet') || str_contains($catName, 'dessert')) {
-                                $foodEmoji = '🍫';
-                            } elseif (str_contains($prodName, 'noodle') || str_contains($prodName, 'space') || str_contains($catName, 'space')) {
-                                $foodEmoji = '🛸';
-                            } elseif (str_contains($prodName, 'mang juan') || str_contains($prodName, 'oishi') || str_contains($prodName, 'piattos') || str_contains($prodName, 'chippy') || str_contains($prodName, 'nova') || str_contains($catName, 'chip') || str_contains($catName, 'junk') || str_contains($catName, 'snack')) {
-                                $foodEmoji = '🍟';
+
+                            // Professional Vector Product Icon & Brand Accent Palette
+                            $iconClass = 'bi-box-seam-fill';
+                            $iconBg = '#f1f5f9';
+                            $iconColor = '#475569';
+                            $iconBorder = '#cbd5e1';
+
+                            if (str_contains($prodName, 'water')) {
+                                $iconClass = 'bi-droplet-half';
+                                $iconBg = '#e0f2fe';
+                                $iconColor = '#0284c7';
+                                $iconBorder = '#bae6fd';
+                            } elseif (str_contains($prodName, 'coke') || str_contains($prodName, 'cola')) {
+                                $iconClass = 'bi-cup-straw';
+                                $iconBg = '#fee2e2';
+                                $iconColor = '#dc2626';
+                                $iconBorder = '#fecaca';
+                            } elseif (str_contains($prodName, 'royal')) {
+                                $iconClass = 'bi-cup-straw';
+                                $iconBg = '#ffedd5';
+                                $iconColor = '#ea580c';
+                                $iconBorder = '#fed7aa';
+                            } elseif (str_contains($prodName, 'sprite')) {
+                                $iconClass = 'bi-cup-straw';
+                                $iconBg = '#dcfce7';
+                                $iconColor = '#16a34a';
+                                $iconBorder = '#bbf7d0';
+                            } elseif (str_contains($catName, 'drink') || str_contains($catName, 'soda') || str_contains($catName, 'beverage')) {
+                                $iconClass = 'bi-cup-hot-fill';
+                                $iconBg = '#e0f2fe';
+                                $iconColor = '#0369a1';
+                                $iconBorder = '#bae6fd';
+                            } elseif (str_contains($prodName, 'skyflakes') || str_contains($catName, 'biscuit') || str_contains($prodName, 'cracker')) {
+                                $iconClass = 'bi-grid-3x3-gap-fill';
+                                $iconBg = '#fef3c7';
+                                $iconColor = '#d97706';
+                                $iconBorder = '#fde68a';
+                            } elseif (str_contains($prodName, 'fudgee') || str_contains($prodName, 'cake') || str_contains($catName, 'sweet')) {
+                                $iconClass = 'bi-cake2-fill';
+                                $iconBg = '#fce7f3';
+                                $iconColor = '#db2777';
+                                $iconBorder = '#fbcfe8';
+                            } elseif (str_contains($prodName, 'noodle') || str_contains($prodName, 'cup') || str_contains($prodName, 'space')) {
+                                $iconClass = 'bi-lightning-charge-fill';
+                                $iconBg = '#ede9fe';
+                                $iconColor = '#7c3aed';
+                                $iconBorder = '#ddd6fe';
+                            } elseif (str_contains($catName, 'chip') || str_contains($catName, 'junk') || str_contains($catName, 'snack') || str_contains($prodName, 'piattos') || str_contains($prodName, 'oishi') || str_contains($prodName, 'mang juan') || str_contains($prodName, 'chippy') || str_contains($prodName, 'nova')) {
+                                $iconClass = 'bi-basket2-fill';
+                                $iconBg = '#fef9c3';
+                                $iconColor = '#ca8a04';
+                                $iconBorder = '#fef08a';
                             }
                         @endphp
                         <div class="col-6 col-sm-4 col-md-4 col-xl-3">
@@ -134,14 +173,20 @@
                                         @endif
                                     </div>
 
-                                    <!-- Food Emoji Accent & Name -->
-                                    <div class="d-flex align-items-start gap-2 mb-2">
-                                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-light p-2 flex-shrink-0" style="font-size: 1.4rem; width: 38px; height: 38px;">
-                                            {{ $foodEmoji }}
+                                    <!-- Professional Vector Product Icon & Details -->
+                                    <div class="d-flex align-items-start gap-2.5 mb-2">
+                                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" 
+                                             style="width: 40px; height: 40px; background: {{ $iconBg }}; color: {{ $iconColor }}; border: 1.5px solid {{ $iconBorder }};">
+                                            <i class="bi {{ $iconClass }}" style="font-size: 1.25rem;"></i>
                                         </div>
-                                        <h6 class="fw-bold text-dark text-truncate-2 mb-0" style="font-size: 0.90rem; min-height: 2.4em; line-height: 1.25;">
-                                            {{ $p->name ?? $p->product_name }}
-                                        </h6>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <h6 class="fw-bold text-dark text-truncate-2 mb-0.5" style="font-size: 0.88rem; min-height: 2.3em; line-height: 1.25;" title="{{ $p->name ?? $p->product_name }}">
+                                                {{ $p->name ?? $p->product_name }}
+                                            </h6>
+                                            @if (!empty($p->inventoryProduct->sku))
+                                                <span class="badge bg-light text-muted border py-0 px-1.5" style="font-size: 0.65rem; font-family: monospace;">{{ $p->inventoryProduct->sku }}</span>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
 

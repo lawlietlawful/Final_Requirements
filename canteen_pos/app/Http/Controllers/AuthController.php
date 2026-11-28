@@ -21,7 +21,10 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('pos');
+            $role = strtolower(Auth::user()->role ?? '');
+            return (str_contains($role, 'admin') || str_contains($role, 'manager'))
+                ? redirect()->route('dashboard')
+                : redirect()->route('pos');
         }
 
         // Pass Group 3 canteen accounts for easy cashier evaluation
@@ -65,13 +68,28 @@ class AuthController extends Controller
             }
 
             RateLimiter::clear($throttleKey);
-            $request->session()->regenerate();
+            if ($request->hasSession()) {
+                $request->session()->regenerate();
+            }
 
             // Record last login
             Auth::user()->update(['last_login_at' => now()]);
 
-            return redirect()->intended(route('pos'))
-                ->with('success', "Welcome to Canteen Dawn, " . Auth::user()->name . "!");
+            $role = strtolower(Auth::user()->role ?? '');
+            $isAdmin = str_contains($role, 'admin') || str_contains($role, 'manager');
+
+            // Explicitly clear any stored intended URL to enforce the role-based first-view rule
+            session()->forget('url.intended');
+
+            // If cashier opens Canteen POS, the first thing they see is POS register
+            if (!$isAdmin) {
+                return redirect()->route('pos')
+                    ->with('success', "Welcome Cashier " . Auth::user()->name . " to POS Terminal!");
+            }
+
+            // If admin logs in, the first thing they see is the Overview Dashboard
+            return redirect()->route('dashboard')
+                ->with('success', "Welcome Admin " . Auth::user()->name . " to Canteen Dashboard!");
         }
 
         RateLimiter::hit($throttleKey, 60);
@@ -95,8 +113,15 @@ class AuthController extends Controller
         if ($canteen) {
             session(['auth_system' => 'canteen']);
             Auth::login($canteen);
-            $request->session()->regenerate();
-            return redirect()->route('pos')->with('success', "Active session: {$canteen->name} (Canteen POS)");
+            if ($request->hasSession()) {
+                $request->session()->regenerate();
+            }
+            
+            $role = strtolower($canteen->role ?? '');
+            $isAdmin = str_contains($role, 'admin') || str_contains($role, 'manager');
+            $targetRoute = $isAdmin ? 'dashboard' : 'pos';
+
+            return redirect()->route($targetRoute)->with('success', "Active session: {$canteen->name} (Role: " . ucfirst($canteen->role) . ")");
         }
 
         return redirect()->route('login')->with('error', 'Only Canteen POS team members can sign in to this terminal.');
@@ -108,7 +133,10 @@ class AuthController extends Controller
     public function showRegister(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('pos');
+            $role = strtolower(Auth::user()->role ?? '');
+            return (str_contains($role, 'admin') || str_contains($role, 'manager'))
+                ? redirect()->route('dashboard')
+                : redirect()->route('pos');
         }
 
         return view('auth.register');

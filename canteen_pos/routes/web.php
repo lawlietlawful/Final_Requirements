@@ -30,9 +30,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 // Protected Application Routes (Cashiers & Staff)
 Route::middleware('auth')->group(function () {
-    // Root Redirect
+    // Root Redirect based on user role: Cashiers go to POS, Admins go to Dashboard
     Route::get('/', function () {
-        return redirect()->route('dashboard');
+        $role = strtolower(auth()->user()->role ?? '');
+        if (str_contains($role, 'admin') || str_contains($role, 'manager')) {
+            return redirect()->route('dashboard');
+        }
+        return redirect()->route('pos');
     });
 
     // ==========================================
