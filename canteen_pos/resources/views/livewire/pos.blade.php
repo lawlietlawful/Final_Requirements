@@ -88,15 +88,20 @@
                         @php
                             $isUnavailable = (!$p->is_available || $p->stock_qty <= 0);
                             $catName = strtolower($p->category->name ?? $p->category->category_name ?? '');
-                            $foodEmoji = '🍽️';
-                            if (str_contains($catName, 'meal') || str_contains($catName, 'rice') || str_contains($catName, 'dish')) {
-                                $foodEmoji = '🍛';
-                            } elseif (str_contains($catName, 'drink') || str_contains($catName, 'beverage')) {
+                            $prodName = strtolower($p->name ?? $p->product_name ?? '');
+                            $foodEmoji = '🍟';
+                            if (str_contains($prodName, 'water') || str_contains($catName, 'water')) {
+                                $foodEmoji = '💧';
+                            } elseif (str_contains($prodName, 'coke') || str_contains($prodName, 'royal') || str_contains($prodName, 'sprite') || str_contains($catName, 'soda') || str_contains($catName, 'drink') || str_contains($catName, 'beverage')) {
                                 $foodEmoji = '🥤';
-                            } elseif (str_contains($catName, 'snack') || str_contains($catName, 'side')) {
+                            } elseif (str_contains($prodName, 'skyflakes') || str_contains($prodName, 'biscuit') || str_contains($prodName, 'cracker') || str_contains($catName, 'biscuit')) {
+                                $foodEmoji = '🍪';
+                            } elseif (str_contains($prodName, 'fudgee') || str_contains($prodName, 'cake') || str_contains($catName, 'sweet') || str_contains($catName, 'dessert')) {
+                                $foodEmoji = '🍫';
+                            } elseif (str_contains($prodName, 'noodle') || str_contains($prodName, 'space') || str_contains($catName, 'space')) {
+                                $foodEmoji = '🛸';
+                            } elseif (str_contains($prodName, 'mang juan') || str_contains($prodName, 'oishi') || str_contains($prodName, 'piattos') || str_contains($prodName, 'chippy') || str_contains($prodName, 'nova') || str_contains($catName, 'chip') || str_contains($catName, 'junk') || str_contains($catName, 'snack')) {
                                 $foodEmoji = '🍟';
-                            } elseif (str_contains($catName, 'dessert') || str_contains($catName, 'sweet')) {
-                                $foodEmoji = '🍧';
                             }
                         @endphp
                         <div class="col-6 col-sm-4 col-md-4 col-xl-3">

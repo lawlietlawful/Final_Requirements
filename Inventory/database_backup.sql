@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict p0AAgwOi7oLT1LzJfkjAlWdKPHdrdjQCGu40oNBfNKjbXYoLGZtg3ONE4yyodvz
+\restrict YkkJBC3Zcn4RCBW8m0Ae4Bxx6cev9soOVgYqmNCmqSRbFAYpCuL4oOJMU8hxyT0
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -1003,10 +1003,10 @@ ALTER TABLE inventory.users ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
 --
 
 COPY canteen.menu_categories (id, name, sort_order, created_at, updated_at) FROM stdin;
-1	Meals	1	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-2	Drinks	2	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-3	Snacks	3	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-4	Desserts	4	2026-11-19 11:14:04.967502	2026-11-19 11:14:04.967502
+1	Biscuits & Crackers	1	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+2	Sodas & Beverages	2	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+3	Chips & Junk Food	3	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+4	Sweets & Space Snacks	4	2026-11-19 11:14:04.967502	2026-11-19 11:14:04.967502
 \.
 
 
@@ -1015,14 +1015,18 @@ COPY canteen.menu_categories (id, name, sort_order, created_at, updated_at) FROM
 --
 
 COPY canteen.menu_items (id, category_id, product_id, name, description, price, is_available, created_at, updated_at) FROM stdin;
-1	2	1	Bottled Water 500ml	\N	15.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-2	3	2	Chips	\N	20.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-3	1	4	Chicken Adobo with Rice	\N	55.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
-4	1	5	Pork Sinigang with Rice	\N	80.00	t	2026-11-19 11:14:04.970631	2026-11-19 11:14:04.970631
-5	1	6	Beef Caldereta with Rice	\N	95.00	t	2026-11-19 11:14:04.971763	2026-11-19 11:14:04.971763
-7	2	8	House Blend Iced Tea (16 oz)	\N	20.00	t	2026-11-19 11:14:04.972629	2026-11-19 11:14:04.972629
-8	4	9	Special Halo-Halo	\N	50.00	t	2026-11-19 11:14:04.973039	2026-11-19 11:14:04.973039
-6	3	7	Cheesy Lumpiang Shanghai (5 pcs)	\N	35.00	t	2026-11-19 11:14:04.972193	2026-11-20 15:05:06
+1	2	1	Bottled Mineral Water 500ml	Purified 500ml chilled mineral water bottle	15.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+2	3	2	Piattos Cheese Flavored Potato Crisps	Hexagonal potato crisps in rich nacho cheese flavor	25.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+3	1	4	SkyFlakes Crackers (Pack)	Classic crispy, salted SkyFlakes crackers pack	10.00	t	2026-11-13 14:08:37.528128	2026-11-13 14:08:37.528128
+4	3	5	Mang Juan Chicharon (Espesyal Suka't Sili)	Crispy vegetarian chicharon in spicy vinegar flavor	22.00	t	2026-11-19 11:14:04.970631	2026-11-19 11:14:04.970631
+5	3	6	Oishi Prawn Crackers (Original 60g)	Savory crunchy seafood prawn crackers	20.00	t	2026-11-19 11:14:04.971763	2026-11-19 11:14:04.971763
+6	2	7	Coca-Cola Original 330ml (Can)	Refreshing chilled Coca-Cola soda can	25.00	t	2026-11-19 11:14:04.972193	2026-11-20 15:05:06
+7	2	8	Royal Tru-Orange 330ml (Can)	Sweet bubbly orange-flavored soda can	25.00	t	2026-11-19 11:14:04.972629	2026-11-19 11:14:04.972629
+8	2	9	Sprite Lemon-Lime 330ml (Can)	Crisp, refreshing lemon-lime flavored soda	25.00	t	2026-11-19 11:14:04.973039	2026-11-19 11:14:04.973039
+9	3	10	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	26.00	t	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+10	3	11	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	32.00	t	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+11	4	12	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	12.00	t	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+12	4	13	Nissin Cup Noodles Beef (Space Quick Food)	Instant astronaut-style hot beef noodles in cup	35.00	t	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
 \.
 
 
@@ -1036,6 +1040,8 @@ COPY canteen.payments (id, sale_id, method, amount_tendered, change_given, refer
 3	3	cash	455.00	0.00	\N	2026-11-20 15:04:06	2026-11-20 15:04:06	2026-11-20 15:04:06
 4	4	cash	100.00	15.00	\N	2026-11-20 15:10:43	2026-11-20 15:10:43	2026-11-20 15:10:43
 5	5	cash	1950.00	1000.00	\N	2026-11-20 15:25:57	2026-11-20 15:25:57	2026-11-20 15:25:57
+6	6	cash	196.00	0.00	\N	2026-11-20 15:48:01	2026-11-20 15:48:01	2026-11-20 15:48:01
+7	7	cash	70.00	20.00	\N	2026-11-28 14:11:45	2026-11-28 14:11:45	2026-11-28 14:11:45
 \.
 
 
@@ -1044,12 +1050,14 @@ COPY canteen.payments (id, sale_id, method, amount_tendered, change_given, refer
 --
 
 COPY canteen.sale_items (id, sale_id, menu_item_id, item_name, unit_price, quantity, created_at, updated_at) FROM stdin;
-1	1	1	Bottled Water 500ml	15.00	2	2026-11-19 11:19:28	2026-11-19 11:19:28
-2	2	2	Chips	20.00	2	2026-11-20 14:56:14	2026-11-20 14:56:14
-3	3	6	Cheesy Lumpiang Shanghai (5 pcs)	35.00	13	2026-11-20 15:04:06	2026-11-20 15:04:06
-4	4	1	Bottled Water 500ml	15.00	3	2026-11-20 15:10:43	2026-11-20 15:10:43
-5	4	2	Chips	20.00	2	2026-11-20 15:10:43	2026-11-20 15:10:43
-6	5	5	Beef Caldereta with Rice	95.00	10	2026-11-20 15:25:57	2026-11-20 15:25:57
+1	1	1	Bottled Mineral Water 500ml	15.00	2	2026-11-19 11:19:28	2026-11-19 11:19:28
+4	4	1	Bottled Mineral Water 500ml	15.00	3	2026-11-20 15:10:43	2026-11-20 15:10:43
+2	2	2	Piattos Cheese Flavored Potato Crisps	20.00	2	2026-11-20 14:56:14	2026-11-20 14:56:14
+5	4	2	Piattos Cheese Flavored Potato Crisps	20.00	2	2026-11-20 15:10:43	2026-11-20 15:10:43
+6	5	5	Oishi Prawn Crackers (Original 60g)	95.00	10	2026-11-20 15:25:57	2026-11-20 15:25:57
+3	3	6	Coca-Cola Original 330ml (Can)	35.00	13	2026-11-20 15:04:06	2026-11-20 15:04:06
+7	6	6	Coca-Cola Original 330ml (Can)	35.00	7	2026-11-20 15:48:01	2026-11-20 15:48:01
+8	7	8	Sprite Lemon-Lime 330ml (Can)	50.00	1	2026-11-28 14:11:45	2026-11-28 14:11:45
 \.
 
 
@@ -1063,6 +1071,8 @@ COPY canteen.sales (id, receipt_no, shift_id, cashier_id, order_type, subtotal, 
 3	RCP-20261120-0002	1	1	dine_in	455.00	0.00	completed	Walk-in Customer	2026-11-20 15:04:06	\N	\N	\N	2026-11-20 15:04:06	2026-11-20 15:04:06
 4	RCP-20261120-0003	2	12	dine_in	85.00	0.00	completed	Test Customer — Flow Demo	2026-11-20 15:10:43	\N	\N	\N	2026-11-20 15:10:43	2026-11-20 15:10:43
 5	RCP-20261120-0004	1	1	dine_in	950.00	0.00	completed	Walk-in Customer	2026-11-20 15:25:57	\N	\N	\N	2026-11-20 15:25:57	2026-11-20 15:25:57
+6	RCP-20261120-0005	1	1	dine_in	245.00	49.00	completed	Walk-in Customer	2026-11-20 15:48:01	\N	\N	\N	2026-11-20 15:48:01	2026-11-20 15:48:01
+7	RCP-20261128-0001	1	1	dine_in	50.00	0.00	completed	Walk-in Customer	2026-11-28 14:11:45	\N	\N	\N	2026-11-28 14:11:45	2026-11-28 14:11:45
 \.
 
 
@@ -1082,12 +1092,12 @@ COPY canteen.shifts (id, cashier_id, opened_at, closed_at, opening_cash, closing
 
 COPY canteen.users (id, employee_id, name, username, password, role, is_active, last_login_at, created_at, updated_at) FROM stdin;
 1	1	Admin Cashier	admin@school.com	$2y$12$1xx454tkWF73K9WsthboJuExuDEQtNiUFiPfRSfKjKAlXMCGEnWL6	admin	t	\N	2026-11-19 11:11:08.790064	2026-11-19 11:11:08.790064
-2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	\N	2026-11-20 14:10:38	2026-11-20 14:10:38
 3	12	Lorejo, Lian Zyrelle E.	llorejo	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	admin	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 4	13	Pescante, Christal Pearl F.	cpescante	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 5	14	Ramos, Carlos Jaime Roa	cramos	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 6	15	Mauhay, Jhon Jefferson A.	jmauhay	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 7	16	Manon-og, Maiah Reva B.	mmanonog	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
+2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 14:10:46	2026-11-20 14:10:38	2026-11-28 14:10:46
 \.
 
 
@@ -1199,11 +1209,11 @@ COPY eis.users (id, employee_id, username, password, role, is_active, last_login
 --
 
 COPY inventory.categories (id, name, description, created_at, updated_at) FROM stdin;
-1	Beverages	\N	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
-2	Snacks	\N	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
-3	Meals & Ingredients	\N	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
-4	Meals	Main Canteen Meals	2026-11-19 11:13:50.291211	2026-11-19 11:13:50.291211
-5	Desserts	Sweet treats and desserts	2026-11-19 11:13:50.293351	2026-11-19 11:13:50.293351
+1	Beverages & Sodas	Mineral water, canned sodas, and juices	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
+2	Chips & Junk Food	Oishi, Piattos, Chippy, Mang Juan, and savory snacks	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
+3	Biscuits & Crackers	SkyFlakes, Fita, and snack biscuits	2026-11-13 14:05:05.789571	2026-11-13 14:05:05.789571
+4	Instant & Space Foods	Cup noodles and quick space food packs	2026-11-19 11:13:50.291211	2026-11-19 11:13:50.291211
+5	Sweets & Treats	Chocolates, cakes, and sweet confectioneries	2026-11-19 11:13:50.293351	2026-11-19 11:13:50.293351
 \.
 
 
@@ -1212,14 +1222,18 @@ COPY inventory.categories (id, name, description, created_at, updated_at) FROM s
 --
 
 COPY inventory.products (id, sku, barcode, name, description, category_id, supplier_id, unit, cost_price, selling_price, quantity_on_hand, reorder_level, status, created_at, updated_at) FROM stdin;
-7	SNK-002	\N	Cheesy Lumpiang Shanghai (5 pcs)	\N	2	3	pc	22.00	35.00	40	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
-8	BEV-002	\N	House Blend Iced Tea (16 oz)	\N	1	4	pc	10.00	20.00	50	10	active	2026-11-19 11:14:04.963892	2026-11-20 14:05:25
-4	MEL-001	\N	Chicken Adobo with Rice	\N	4	1	pc	45.00	55.00	35	10	active	2026-11-19 11:14:04.957862	2026-11-20 14:05:25
-9	DES-001	\N	Special Halo-Halo	\N	5	5	pc	35.00	50.00	25	10	active	2026-11-19 11:14:04.964248	2026-11-20 14:05:25
-6	MEL-003	\N	Beef Caldereta with Rice	\N	4	1	pc	75.00	95.00	7	10	active	2026-11-19 11:14:04.963086	2026-11-20 15:04:06
-1	BEV-001	\N	Bottled Water 500ml	\N	1	4	bottle	10.00	15.00	47	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
-2	SNK-001	\N	Chips	\N	2	2	pack	12.00	20.00	36	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
-5	MEL-002	\N	Pork Sinigang with Rice	\N	4	1	pc	60.00	80.00	15	10	active	2026-11-19 11:14:04.962669	2026-11-20 15:25:57
+1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	50	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
+2	SNK-001	\N	Piattos Cheese Flavored Potato Crisps	\N	2	2	pack	18.00	25.00	40	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
+4	BIS-001	\N	SkyFlakes Crackers (Pack)	\N	3	1	pack	6.00	10.00	60	10	active	2026-11-19 11:14:04.957862	2026-11-20 14:05:25
+5	SNK-002	\N	Mang Juan Chicharon (Espesyal Suka't Sili)	\N	2	1	pack	15.00	22.00	45	10	active	2026-11-19 11:14:04.962669	2026-11-20 15:25:57
+6	SNK-003	\N	Oishi Prawn Crackers (Original 60g)	\N	2	1	pack	14.00	20.00	35	10	active	2026-11-19 11:14:04.963086	2026-11-20 15:48:01
+7	BEV-002	\N	Coca-Cola Original 330ml (Can)	\N	1	3	can	18.00	25.00	45	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
+8	BEV-003	\N	Royal Tru-Orange 330ml (Can)	\N	1	4	can	18.00	25.00	40	10	active	2026-11-19 11:14:04.963892	2026-11-28 14:11:45
+9	BEV-004	\N	Sprite Lemon-Lime 330ml (Can)	\N	1	5	can	18.00	25.00	35	10	active	2026-11-19 11:14:04.964248	2026-11-20 14:05:25
+10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	32	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	28	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+12	SWT-001	\N	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	5	5	pack	8.00	12.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+13	SPC-001	\N	Nissin Cup Noodles Beef (Space Quick Food)	Instant astronaut-style hot beef noodles in cup	4	1	cup	25.00	35.00	25	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
 \.
 
 
@@ -1255,6 +1269,8 @@ COPY inventory.stock_movements (id, product_id, movement_type, quantity, referen
 7	1	out	-3	canteen_sale	4	POS Sale #RCP-20261120-0003	1	2026-11-20 15:10:43
 8	2	out	-2	canteen_sale	4	POS Sale #RCP-20261120-0003	1	2026-11-20 15:10:43
 9	5	out	-10	canteen_sale	5	POS Sale #RCP-20261120-0004	1	2026-11-20 15:25:57
+10	6	out	-7	canteen_sale	6	POS Sale #RCP-20261120-0005	1	2026-11-20 15:48:01
+11	8	out	-1	canteen_sale	7	POS Sale #RCP-20261128-0001	1	2026-11-28 14:11:45
 \.
 
 
@@ -1296,28 +1312,28 @@ SELECT pg_catalog.setval('canteen.menu_categories_id_seq', 4, true);
 -- Name: menu_items_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.menu_items_id_seq', 8, true);
+SELECT pg_catalog.setval('canteen.menu_items_id_seq', 12, true);
 
 
 --
 -- Name: payments_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.payments_id_seq', 5, true);
+SELECT pg_catalog.setval('canteen.payments_id_seq', 7, true);
 
 
 --
 -- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sale_items_id_seq', 6, true);
+SELECT pg_catalog.setval('canteen.sale_items_id_seq', 8, true);
 
 
 --
 -- Name: sales_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sales_id_seq', 5, true);
+SELECT pg_catalog.setval('canteen.sales_id_seq', 7, true);
 
 
 --
@@ -1408,7 +1424,7 @@ SELECT pg_catalog.setval('inventory.categories_id_seq', 5, true);
 -- Name: products_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.products_id_seq', 9, true);
+SELECT pg_catalog.setval('inventory.products_id_seq', 13, true);
 
 
 --
@@ -1429,7 +1445,7 @@ SELECT pg_catalog.setval('inventory.purchase_orders_id_seq', 1, true);
 -- Name: stock_movements_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 9, true);
+SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 11, true);
 
 
 --
@@ -2251,5 +2267,5 @@ ALTER DEFAULT PRIVILEGES FOR ROLE inventory_user IN SCHEMA inventory GRANT SELEC
 -- PostgreSQL database dump complete
 --
 
-\unrestrict p0AAgwOi7oLT1LzJfkjAlWdKPHdrdjQCGu40oNBfNKjbXYoLGZtg3ONE4yyodvz
+\unrestrict YkkJBC3Zcn4RCBW8m0Ae4Bxx6cev9soOVgYqmNCmqSRbFAYpCuL4oOJMU8hxyT0
 
