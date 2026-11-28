@@ -145,26 +145,26 @@
                         @endphp
                         <div class="col-6 col-sm-4 col-md-4 col-xl-3">
                             <div class="product-card p-3 shadow-sm h-100 d-flex flex-column justify-content-between {{ $isUnavailable ? 'disabled opacity-75' : '' }}"
-                                 @if (!$isUnavailable) wire:click="addToCart({{ $p->product_id }})" onclick="window.playScannerBeep && window.playScannerBeep()" @endif
+                                 @if (!$isUnavailable) wire:click="addToCart({{ $p->id }})" onclick="window.playScannerBeep && window.playScannerBeep()" @endif
                                  title="{{ $isUnavailable ? 'Unavailable or Out of Stock' : 'Click to add to cart' }}"
-                                 style="cursor: {{ $isUnavailable ? 'not-allowed' : 'pointer' }}; border-radius: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease;">
+                                 style="cursor: {{ $isUnavailable ? 'not-allowed' : 'pointer' }}; border-radius: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease; min-height: 195px;">
                                 <div>
                                     <!-- Card Header: Category & Live Warehouse Stock Badge -->
-                                    <div class="d-flex justify-content-between align-items-center mb-2 gap-1">
-                                        <span class="badge bg-light text-secondary border small px-2 py-1 text-truncate" style="max-width: 95px; font-size: 0.68rem; font-weight: 600;">
+                                    <div class="d-flex justify-content-between align-items-center mb-2 gap-1 flex-wrap">
+                                        <span class="badge bg-light text-secondary border small px-2 py-1 text-truncate" style="max-width: 120px; font-size: 0.68rem; font-weight: 600;">
                                             {{ $p->category->name ?? $p->category->category_name ?? 'General' }}
                                         </span>
                                         @if (!$p->is_available)
                                             <span class="badge bg-secondary text-white small" style="font-size: 0.65rem;">Unavailable</span>
                                         @elseif ($p->stock_qty <= 0)
-                                            <span class="badge bg-danger text-white small fw-bold" style="font-size: 0.65rem;">SOLD OUT</span>
+                                            <span class="badge bg-danger text-white small fw-bold px-2 py-1" style="font-size: 0.65rem;">SOLD OUT</span>
                                         @elseif ($p->stock_qty <= 5)
                                             <span class="badge bg-danger-subtle text-danger border border-danger small fw-bold" style="font-size: 0.65rem;" title="Critical low stock">
-                                                <i class="bi bi-fire"></i> {{ $p->stock_qty }} left
+                                              <i class="bi bi-fire"></i> {{ $p->stock_qty }} left
                                             </span>
                                         @elseif ($p->stock_qty <= 10)
                                             <span class="badge bg-warning-subtle text-warning-emphasis border border-warning small fw-semibold" style="font-size: 0.65rem;" title="Low stock warning">
-                                                <i class="bi bi-clock-history"></i> Low: {{ $p->stock_qty }}
+                                              <i class="bi bi-clock-history"></i> Low: {{ $p->stock_qty }}
                                             </span>
                                         @else
                                             <span class="badge bg-success-subtle text-success small" style="font-size: 0.65rem;">
@@ -174,13 +174,13 @@
                                     </div>
 
                                     <!-- Professional Vector Product Icon & Details -->
-                                    <div class="d-flex align-items-start gap-2.5 mb-2">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
                                         <div class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" 
-                                             style="width: 40px; height: 40px; background: {{ $iconBg }}; color: {{ $iconColor }}; border: 1.5px solid {{ $iconBorder }};">
-                                            <i class="bi {{ $iconClass }}" style="font-size: 1.25rem;"></i>
+                                             style="width: 42px; height: 42px; background: {{ $iconBg }}; color: {{ $iconColor }}; border: 1.5px solid {{ $iconBorder }}; font-size: 1.3rem;">
+                                            <i class="bi {{ $iconClass }}"></i>
                                         </div>
                                         <div class="flex-grow-1 min-w-0">
-                                            <h6 class="fw-bold text-dark text-truncate-2 mb-0.5" style="font-size: 0.88rem; min-height: 2.3em; line-height: 1.25;" title="{{ $p->name ?? $p->product_name }}">
+                                            <h6 class="fw-bold text-dark text-truncate-2 mb-1" style="font-size: 0.88rem; min-height: 2.3em; line-height: 1.25;" title="{{ $p->name ?? $p->product_name }}">
                                                 {{ $p->name ?? $p->product_name }}
                                             </h6>
                                             @if (!empty($p->inventoryProduct->sku))
@@ -191,11 +191,15 @@
                                 </div>
 
                                 <!-- Card Footer: Price & Add Button -->
-                                <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-2">
-                                    <span class="product-card-price text-dark fw-bold fs-6">₱{{ number_format($p->price, 2) }}</span>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto">
+                                    <div>
+                                        <span class="text-muted d-block" style="font-size: 0.62rem; text-transform: uppercase; font-weight: 600; letter-spacing: 0.04em;">Price</span>
+                                        <span class="product-card-price text-dark fw-bold fs-6">₱{{ number_format($p->price, 2) }}</span>
+                                    </div>
                                     <button type="button" 
-                                            class="btn btn-sm {{ $isUnavailable ? 'btn-secondary' : 'btn-primary' }} rounded-pill px-2.5 py-1 d-flex align-items-center gap-1 shadow-none" 
-                                            style="font-size: 0.75rem; font-weight: 600;"
+                                            wire:click.stop="addToCart({{ $p->id }})"
+                                            class="btn btn-sm {{ $isUnavailable ? 'btn-secondary' : 'btn-primary' }} rounded-pill px-3 py-1.5 d-flex align-items-center gap-1 shadow-none" 
+                                            style="font-size: 0.78rem; font-weight: 600;"
                                             {{ $isUnavailable ? 'disabled' : '' }}>
                                         <i class="bi bi-plus-lg"></i> Add
                                     </button>

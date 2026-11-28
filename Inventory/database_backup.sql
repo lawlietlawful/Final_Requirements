@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict YkkJBC3Zcn4RCBW8m0Ae4Bxx6cev9soOVgYqmNCmqSRbFAYpCuL4oOJMU8hxyT0
+\restrict yy9bjZCiWub0ai98i8pkcSL1OBekTgvA5IaCgcxYDOTNWKlkKpWN5ljeo9dsYnM
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -1042,6 +1042,16 @@ COPY canteen.payments (id, sale_id, method, amount_tendered, change_given, refer
 5	5	cash	1950.00	1000.00	\N	2026-11-20 15:25:57	2026-11-20 15:25:57	2026-11-20 15:25:57
 6	6	cash	196.00	0.00	\N	2026-11-20 15:48:01	2026-11-20 15:48:01	2026-11-20 15:48:01
 7	7	cash	70.00	20.00	\N	2026-11-28 14:11:45	2026-11-28 14:11:45	2026-11-28 14:11:45
+8	8	cash	80.00	0.00	\N	2026-11-28 14:23:24	2026-11-28 14:23:24	2026-11-28 14:23:24
+9	9	cash	1000.00	985.00	\N	2026-11-28 14:50:09	2026-11-28 14:50:09	2026-11-28 14:50:09
+10	10	cash	50.00	25.00	\N	2026-11-28 14:50:36	2026-11-28 14:50:36	2026-11-28 14:50:36
+11	11	cash	190.00	0.00	\N	2026-11-28 14:52:10	2026-11-28 14:52:10	2026-11-28 14:52:10
+12	12	cash	55.00	7.00	\N	2026-11-28 14:52:38	2026-11-28 14:52:38	2026-11-28 14:52:38
+13	13	cash	2158.00	0.00	\N	2026-11-28 15:11:50	2026-11-28 15:11:50	2026-11-28 15:11:50
+14	14	cash	48.00	0.00	\N	2026-11-28 15:12:19	2026-11-28 15:12:19	2026-11-28 15:12:19
+15	15	cash	1320.00	0.00	\N	2026-11-28 15:13:00	2026-11-28 15:13:00	2026-11-28 15:13:00
+16	16	cash	50.00	6.00	\N	2026-11-28 15:24:47	2026-11-28 15:24:47	2026-11-28 15:24:47
+17	17	cash	100.00	40.00	\N	2026-11-28 15:24:47	2026-11-28 15:24:47	2026-11-28 15:24:47
 \.
 
 
@@ -1058,6 +1068,21 @@ COPY canteen.sale_items (id, sale_id, menu_item_id, item_name, unit_price, quant
 3	3	6	Coca-Cola Original 330ml (Can)	35.00	13	2026-11-20 15:04:06	2026-11-20 15:04:06
 7	6	6	Coca-Cola Original 330ml (Can)	35.00	7	2026-11-20 15:48:01	2026-11-20 15:48:01
 8	7	8	Sprite Lemon-Lime 330ml (Can)	50.00	1	2026-11-28 14:11:45	2026-11-28 14:11:45
+9	8	5	Oishi Prawn Crackers (Original 60g)	20.00	1	2026-11-28 14:23:24	2026-11-28 14:23:24
+10	8	1	Bottled Mineral Water 500ml	15.00	4	2026-11-28 14:23:24	2026-11-28 14:23:24
+11	9	1	Bottled Mineral Water 500ml	15.00	1	2026-11-28 14:50:09	2026-11-28 14:50:09
+12	10	6	Coca-Cola Original 330ml (Can)	25.00	1	2026-11-28 14:50:36	2026-11-28 14:50:36
+13	11	1	Bottled Mineral Water 500ml	15.00	11	2026-11-28 14:52:10	2026-11-28 14:52:10
+14	11	6	Coca-Cola Original 330ml (Can)	25.00	1	2026-11-28 14:52:10	2026-11-28 14:52:10
+15	12	11	Fudgee Barr Chocolate Cake (Pack)	12.00	4	2026-11-28 14:52:38	2026-11-28 14:52:38
+16	13	12	Nissin Cup Noodles Beef (Space Quick Food)	35.00	30	2026-11-28 15:11:50	2026-11-28 15:11:50
+17	13	5	Oishi Prawn Crackers (Original 60g)	20.00	44	2026-11-28 15:11:50	2026-11-28 15:11:50
+18	13	10	Nova Country Cheddar Multigrain Chips	32.00	4	2026-11-28 15:11:50	2026-11-28 15:11:50
+19	13	8	Sprite Lemon-Lime 330ml (Can)	25.00	4	2026-11-28 15:11:50	2026-11-28 15:11:50
+20	14	11	Fudgee Barr Chocolate Cake (Pack)	12.00	5	2026-11-28 15:12:19	2026-11-28 15:12:19
+21	15	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	60	2026-11-28 15:13:00	2026-11-28 15:13:00
+22	16	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	2	2026-11-28 15:24:47	2026-11-28 15:24:47
+23	17	5	Oishi Prawn Crackers (Original 60g)	20.00	3	2026-11-28 15:24:47	2026-11-28 15:24:47
 \.
 
 
@@ -1073,6 +1098,16 @@ COPY canteen.sales (id, receipt_no, shift_id, cashier_id, order_type, subtotal, 
 5	RCP-20261120-0004	1	1	dine_in	950.00	0.00	completed	Walk-in Customer	2026-11-20 15:25:57	\N	\N	\N	2026-11-20 15:25:57	2026-11-20 15:25:57
 6	RCP-20261120-0005	1	1	dine_in	245.00	49.00	completed	Walk-in Customer	2026-11-20 15:48:01	\N	\N	\N	2026-11-20 15:48:01	2026-11-20 15:48:01
 7	RCP-20261128-0001	1	1	dine_in	50.00	0.00	completed	Walk-in Customer	2026-11-28 14:11:45	\N	\N	\N	2026-11-28 14:11:45	2026-11-28 14:11:45
+8	RCP-20261128-0002	1	1	dine_in	80.00	0.00	completed	Walk-in Customer	2026-11-28 14:23:24	\N	\N	\N	2026-11-28 14:23:24	2026-11-28 14:23:24
+9	RCP-20261128-0003	1	1	dine_in	15.00	0.00	completed	Walk-in Customer	2026-11-28 14:50:09	\N	\N	\N	2026-11-28 14:50:09	2026-11-28 14:50:09
+10	RCP-20261128-0004	1	1	dine_in	25.00	0.00	completed	Walk-in Customer	2026-11-28 14:50:36	\N	\N	\N	2026-11-28 14:50:36	2026-11-28 14:50:36
+11	RCP-20261128-0005	1	1	dine_in	190.00	0.00	completed	Walk-in Customer	2026-11-28 14:52:10	\N	\N	\N	2026-11-28 14:52:10	2026-11-28 14:52:10
+12	RCP-20261128-0006	1	1	dine_in	48.00	0.00	completed	Walk-in Customer	2026-11-28 14:52:38	\N	\N	\N	2026-11-28 14:52:38	2026-11-28 14:52:38
+13	RCP-20261128-0007	1	1	dine_in	2158.00	0.00	completed	Walk-in Customer	2026-11-28 15:11:50	\N	\N	\N	2026-11-28 15:11:50	2026-11-28 15:11:50
+14	RCP-20261128-0008	1	1	take_out	60.00	12.00	completed	Walk-in Customer	2026-11-28 15:12:19	\N	\N	\N	2026-11-28 15:12:19	2026-11-28 15:12:19
+15	RCP-20261128-0009	1	1	dine_in	1320.00	0.00	completed	Walk-in Customer	2026-11-28 15:13:00	\N	\N	\N	2026-11-28 15:13:00	2026-11-28 15:13:00
+16	RCP-20261128-0010	3	14	dine_in	44.00	0.00	completed	Test Mang Juan Buyer	2026-11-28 15:24:47	\N	\N	\N	2026-11-28 15:24:47	2026-11-28 15:24:47
+17	RCP-20261128-0011	3	14	dine_in	60.00	0.00	completed	Test Oishi Buyer	2026-11-28 15:24:47	\N	\N	\N	2026-11-28 15:24:47	2026-11-28 15:24:47
 \.
 
 
@@ -1083,6 +1118,7 @@ COPY canteen.sales (id, receipt_no, shift_id, cashier_id, order_type, subtotal, 
 COPY canteen.shifts (id, cashier_id, opened_at, closed_at, opening_cash, closing_cash, status, created_at, updated_at) FROM stdin;
 1	1	2026-11-19 11:13:10.716357	\N	1000.00	\N	open	2026-11-19 11:13:10.716357	2026-11-19 11:13:10.716357
 2	12	2026-11-20 14:56:14	\N	0.00	\N	open	2026-11-20 14:56:14	2026-11-20 14:56:14
+3	14	2026-11-28 15:24:47	\N	0.00	\N	open	2026-11-28 15:24:47	2026-11-28 15:24:47
 \.
 
 
@@ -1091,13 +1127,13 @@ COPY canteen.shifts (id, cashier_id, opened_at, closed_at, opening_cash, closing
 --
 
 COPY canteen.users (id, employee_id, name, username, password, role, is_active, last_login_at, created_at, updated_at) FROM stdin;
-1	1	Admin Cashier	admin@school.com	$2y$12$1xx454tkWF73K9WsthboJuExuDEQtNiUFiPfRSfKjKAlXMCGEnWL6	admin	t	\N	2026-11-19 11:11:08.790064	2026-11-19 11:11:08.790064
 3	12	Lorejo, Lian Zyrelle E.	llorejo	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	admin	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
-4	13	Pescante, Christal Pearl F.	cpescante	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 5	14	Ramos, Carlos Jaime Roa	cramos	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 6	15	Mauhay, Jhon Jefferson A.	jmauhay	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
 7	16	Manon-og, Maiah Reva B.	mmanonog	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	\N	2026-11-20 14:23:08	2026-11-20 14:23:08
-2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 14:10:46	2026-11-20 14:10:38	2026-11-28 14:10:46
+1	1	Admin Cashier	admin@school.com	$2y$12$1xx454tkWF73K9WsthboJuExuDEQtNiUFiPfRSfKjKAlXMCGEnWL6	admin	t	2026-11-28 14:33:16	2026-11-19 11:11:08.790064	2026-11-28 14:33:16
+4	13	Pescante, Christal Pearl F.	cpescante	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	2026-11-28 14:33:16	2026-11-20 14:23:08	2026-11-28 14:33:16
+2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 15:03:39	2026-11-20 14:10:38	2026-11-28 15:03:39
 \.
 
 
@@ -1222,18 +1258,18 @@ COPY inventory.categories (id, name, description, created_at, updated_at) FROM s
 --
 
 COPY inventory.products (id, sku, barcode, name, description, category_id, supplier_id, unit, cost_price, selling_price, quantity_on_hand, reorder_level, status, created_at, updated_at) FROM stdin;
-1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	50	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
-2	SNK-001	\N	Piattos Cheese Flavored Potato Crisps	\N	2	2	pack	18.00	25.00	40	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
-4	BIS-001	\N	SkyFlakes Crackers (Pack)	\N	3	1	pack	6.00	10.00	60	10	active	2026-11-19 11:14:04.957862	2026-11-20 14:05:25
-5	SNK-002	\N	Mang Juan Chicharon (Espesyal Suka't Sili)	\N	2	1	pack	15.00	22.00	45	10	active	2026-11-19 11:14:04.962669	2026-11-20 15:25:57
-6	SNK-003	\N	Oishi Prawn Crackers (Original 60g)	\N	2	1	pack	14.00	20.00	35	10	active	2026-11-19 11:14:04.963086	2026-11-20 15:48:01
-7	BEV-002	\N	Coca-Cola Original 330ml (Can)	\N	1	3	can	18.00	25.00	45	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
-8	BEV-003	\N	Royal Tru-Orange 330ml (Can)	\N	1	4	can	18.00	25.00	40	10	active	2026-11-19 11:14:04.963892	2026-11-28 14:11:45
+8	BEV-003	\N	Royal Tru-Orange 330ml (Can)	\N	1	4	can	18.00	25.00	40	10	active	2026-11-19 11:14:04.963892	2026-11-28 15:11:50
 9	BEV-004	\N	Sprite Lemon-Lime 330ml (Can)	\N	1	5	can	18.00	25.00	35	10	active	2026-11-19 11:14:04.964248	2026-11-20 14:05:25
-10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	32	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
-11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	28	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
-12	SWT-001	\N	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	5	5	pack	8.00	12.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
+11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	30	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:12:19
+12	SWT-001	\N	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	5	5	pack	8.00	12.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
 13	SPC-001	\N	Nissin Cup Noodles Beef (Space Quick Food)	Instant astronaut-style hot beef noodles in cup	4	1	cup	25.00	35.00	25	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
+5	SNK-002	\N	Mang Juan Chicharon (Espesyal Suka't Sili)	\N	2	1	pack	15.00	22.00	43	10	active	2026-11-19 11:14:04.962669	2026-11-28 15:24:47
+6	SNK-003	\N	Oishi Prawn Crackers (Original 60g)	\N	2	1	pack	14.00	20.00	37	10	active	2026-11-19 11:14:04.963086	2026-11-28 15:24:47
+1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	50	10	active	2026-11-13 14:05:05.789571	2026-11-28 14:52:10
+2	SNK-001	\N	Piattos Cheese Flavored Potato Crisps	\N	2	2	pack	18.00	25.00	40	10	active	2026-11-13 14:05:05.789571	2026-11-20 15:10:43
+4	BIS-001	\N	SkyFlakes Crackers (Pack)	\N	3	1	pack	6.00	10.00	50	10	active	2026-11-19 11:14:04.957862	2026-11-28 15:13:00
+7	BEV-002	\N	Coca-Cola Original 330ml (Can)	\N	1	3	can	18.00	25.00	45	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
 \.
 
 
@@ -1271,6 +1307,21 @@ COPY inventory.stock_movements (id, product_id, movement_type, quantity, referen
 9	5	out	-10	canteen_sale	5	POS Sale #RCP-20261120-0004	1	2026-11-20 15:25:57
 10	6	out	-7	canteen_sale	6	POS Sale #RCP-20261120-0005	1	2026-11-20 15:48:01
 11	8	out	-1	canteen_sale	7	POS Sale #RCP-20261128-0001	1	2026-11-28 14:11:45
+12	5	out	-1	canteen_sale	8	POS Sale #RCP-20261128-0002	1	2026-11-28 14:23:24
+13	1	out	-4	canteen_sale	8	POS Sale #RCP-20261128-0002	1	2026-11-28 14:23:24
+14	1	out	-1	canteen_sale	9	POS Sale #RCP-20261128-0003	1	2026-11-28 14:50:09
+15	6	out	-1	canteen_sale	10	POS Sale #RCP-20261128-0004	1	2026-11-28 14:50:36
+16	1	out	-11	canteen_sale	11	POS Sale #RCP-20261128-0005	1	2026-11-28 14:52:10
+17	6	out	-1	canteen_sale	11	POS Sale #RCP-20261128-0005	1	2026-11-28 14:52:10
+18	11	out	-4	canteen_sale	12	POS Sale #RCP-20261128-0006	1	2026-11-28 14:52:38
+19	12	out	-30	canteen_sale	13	POS Sale #RCP-20261128-0007	1	2026-11-28 15:11:50
+20	5	out	-44	canteen_sale	13	POS Sale #RCP-20261128-0007	1	2026-11-28 15:11:50
+21	10	out	-4	canteen_sale	13	POS Sale #RCP-20261128-0007	1	2026-11-28 15:11:50
+22	8	out	-4	canteen_sale	13	POS Sale #RCP-20261128-0007	1	2026-11-28 15:11:50
+23	11	out	-5	canteen_sale	14	POS Sale #RCP-20261128-0008	1	2026-11-28 15:12:19
+24	4	out	-60	canteen_sale	15	POS Sale #RCP-20261128-0009	1	2026-11-28 15:13:00
+25	5	out	-2	canteen_sale	16	POS Sale #RCP-20261128-0010	1	2026-11-28 15:24:47
+26	6	out	-3	canteen_sale	17	POS Sale #RCP-20261128-0011	1	2026-11-28 15:24:47
 \.
 
 
@@ -1319,28 +1370,28 @@ SELECT pg_catalog.setval('canteen.menu_items_id_seq', 12, true);
 -- Name: payments_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.payments_id_seq', 7, true);
+SELECT pg_catalog.setval('canteen.payments_id_seq', 17, true);
 
 
 --
 -- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sale_items_id_seq', 8, true);
+SELECT pg_catalog.setval('canteen.sale_items_id_seq', 23, true);
 
 
 --
 -- Name: sales_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sales_id_seq', 7, true);
+SELECT pg_catalog.setval('canteen.sales_id_seq', 17, true);
 
 
 --
 -- Name: shifts_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.shifts_id_seq', 2, true);
+SELECT pg_catalog.setval('canteen.shifts_id_seq', 3, true);
 
 
 --
@@ -1445,7 +1496,7 @@ SELECT pg_catalog.setval('inventory.purchase_orders_id_seq', 1, true);
 -- Name: stock_movements_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 11, true);
+SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 26, true);
 
 
 --
@@ -2267,5 +2318,5 @@ ALTER DEFAULT PRIVILEGES FOR ROLE inventory_user IN SCHEMA inventory GRANT SELEC
 -- PostgreSQL database dump complete
 --
 
-\unrestrict YkkJBC3Zcn4RCBW8m0Ae4Bxx6cev9soOVgYqmNCmqSRbFAYpCuL4oOJMU8hxyT0
+\unrestrict yy9bjZCiWub0ai98i8pkcSL1OBekTgvA5IaCgcxYDOTNWKlkKpWN5ljeo9dsYnM
 

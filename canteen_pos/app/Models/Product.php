@@ -35,14 +35,6 @@ class Product extends Model
     ];
 
     /**
-     * Backward-compatible product_id accessor
-     */
-    public function getProductIdAttribute(): int
-    {
-        return $this->id;
-    }
-
-    /**
      * Backward-compatible product_name accessor
      */
     public function getProductNameAttribute(): string
