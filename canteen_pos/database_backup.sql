@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict rMGT9Bt1VyH4bQ6CXm7391mgZHWcLP4bCN85Krwefuqb6Ou8kX1WZCbbVW3Edj5
+\restrict iHFyQmUK2zWtFImNl3UF65Y2vmmBlAqQWBFk2A8zcxe6m3QfPoVbk91oTldKZMu
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -948,6 +948,7 @@ COPY canteen.payments (id, sale_id, method, amount_tendered, change_given, refer
 19	19	cash	66.00	0.00	\N	2026-11-28 15:28:09	2026-11-28 15:28:09	2026-11-28 15:28:09
 20	20	cash	825.00	0.00	\N	2026-11-28 15:57:02	2026-11-28 15:57:02	2026-11-28 15:57:02
 21	21	cash	150.00	0.00	\N	2026-11-28 15:57:58	2026-11-28 15:57:58	2026-11-28 15:57:58
+22	22	cash	60.00	8.00	\N	2026-11-28 16:13:37	2026-11-28 16:13:37	2026-11-28 16:13:37
 \.
 
 
@@ -983,6 +984,7 @@ COPY canteen.sale_items (id, sale_id, menu_item_id, item_name, unit_price, quant
 25	19	4	Mang Juan Chicharon (Espesyal Suka't Sili)	22.00	3	2026-11-28 15:28:09	2026-11-28 15:28:09
 26	20	1	Bottled Mineral Water 500ml	15.00	55	2026-11-28 15:57:02	2026-11-28 15:57:02
 27	21	1	Bottled Mineral Water 500ml	15.00	10	2026-11-28 15:57:58	2026-11-28 15:57:58
+28	22	9	Chippy Barbecue Flavor (Corn Chips)	26.00	2	2026-11-28 16:13:37	2026-11-28 16:13:37
 \.
 
 
@@ -1012,6 +1014,7 @@ COPY canteen.sales (id, receipt_no, shift_id, cashier_id, order_type, subtotal, 
 19	RCP-20261128-0013	1	1	dine_in	66.00	0.00	completed	Walk-in Customer	2026-11-28 15:28:09	\N	\N	\N	2026-11-28 15:28:09	2026-11-28 15:28:09
 20	RCP-20261128-0014	1	1	dine_in	825.00	0.00	completed	Walk-in Customer	2026-11-28 15:57:02	\N	\N	\N	2026-11-28 15:57:02	2026-11-28 15:57:02
 21	RCP-20261128-0015	1	1	dine_in	150.00	0.00	completed	Walk-in Customer	2026-11-28 15:57:58	\N	\N	\N	2026-11-28 15:57:58	2026-11-28 15:57:58
+22	RCP-20261128-0016	3	14	take_out	52.00	0.00	completed	Juan Student	2026-11-28 16:13:37	\N	\N	\N	2026-11-28 16:13:37	2026-11-28 16:13:37
 \.
 
 
@@ -1038,6 +1041,7 @@ COPY canteen.users (id, employee_id, name, username, password, role, is_active, 
 1	1	Admin Cashier	admin@school.com	$2y$12$1xx454tkWF73K9WsthboJuExuDEQtNiUFiPfRSfKjKAlXMCGEnWL6	admin	t	2026-11-28 14:33:16	2026-11-19 11:11:08.790064	2026-11-28 14:33:16
 4	13	Pescante, Christal Pearl F.	cpescante	$2y$12$8T6M4D1lW8M/k8jFqWTvqOjBvAJPpwWQInqyIF2B7mrdKsbBKMzia	cashier	t	2026-11-28 14:33:16	2026-11-20 14:23:08	2026-11-28 14:33:16
 2	\N	Juan Dela Cruz	juan@gmail.com	$2y$12$.076kFqV.Nl0HxnDxTFDneW8LmzL0zahjyBhT0Cn9.JFhh8MpYsvO	admin	t	2026-11-28 15:59:58	2026-11-20 14:10:38	2026-11-28 15:59:58
+8	\N	System Administrator	admin	$2y$12$I/7JOKPyDqQSxeqTxGoBn.Kl6KrgXxkbMt2VibRd6nyngQx5TKhSC	admin	t	\N	2026-11-28 16:12:37	2026-11-28 16:12:37
 \.
 
 
@@ -1164,7 +1168,6 @@ COPY inventory.categories (id, name, description, created_at, updated_at) FROM s
 COPY inventory.products (id, sku, barcode, name, description, category_id, supplier_id, unit, cost_price, selling_price, quantity_on_hand, reorder_level, status, created_at, updated_at) FROM stdin;
 8	BEV-003	\N	Royal Tru-Orange 330ml (Can)	\N	1	4	can	18.00	25.00	40	10	active	2026-11-19 11:14:04.963892	2026-11-28 15:11:50
 9	BEV-004	\N	Sprite Lemon-Lime 330ml (Can)	\N	1	5	can	18.00	25.00	35	10	active	2026-11-19 11:14:04.964248	2026-11-20 14:05:25
-10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
 12	SWT-001	\N	Fudgee Barr Chocolate Cake (Pack)	Rich chocolate cake with sweet fudge filling	5	5	pack	8.00	12.00	35	10	active	2026-11-28 14:18:29.07805	2026-11-28 15:11:50
 13	SPC-001	\N	Nissin Cup Noodles Beef (Space Quick Food)	Instant astronaut-style hot beef noodles in cup	4	1	cup	25.00	35.00	25	10	active	2026-11-28 14:18:29.07805	2026-11-28 14:18:29.07805
 6	SNK-003	\N	Oishi Prawn Crackers (Original 60g)	\N	2	1	pack	14.00	20.00	37	10	active	2026-11-19 11:14:04.963086	2026-11-28 15:24:47
@@ -1174,6 +1177,7 @@ COPY inventory.products (id, sku, barcode, name, description, category_id, suppl
 7	BEV-002	\N	Coca-Cola Original 330ml (Can)	\N	1	3	can	18.00	25.00	45	10	active	2026-11-19 11:14:04.96349	2026-11-20 14:05:25
 11	SNK-005	\N	Nova Country Cheddar Multigrain Chips	Fiber-rich multigrain crisps in country cheddar	2	2	pack	22.00	32.00	30	100	active	2026-11-28 14:18:29.07805	2026-11-28 15:39:51
 1	BEV-001	\N	Bottled Mineral Water 500ml	\N	1	4	bottle	10.00	15.00	90	10	active	2026-11-13 14:05:05.789571	2026-11-28 15:57:58
+10	SNK-004	\N	Chippy Barbecue Flavor (Corn Chips)	Crunchy savory barbecue corn chips 110g	2	2	pack	18.00	26.00	33	10	active	2026-11-28 14:18:29.07805	2026-11-28 16:13:37
 \.
 
 
@@ -1231,6 +1235,7 @@ COPY inventory.stock_movements (id, product_id, movement_type, quantity, referen
 37	1	out	-55	canteen_sale	20	POS Sale #RCP-20261128-0014	1	2026-11-28 15:57:02
 38	1	in	100	manual	\N	dhsdf	2	2026-11-28 15:57:36
 39	1	out	-10	canteen_sale	21	POS Sale #RCP-20261128-0015	1	2026-11-28 15:57:58
+40	10	out	-2	canteen_sale	22	POS Sale #RCP-20261128-0016	1	2026-11-28 16:13:37
 \.
 
 
@@ -1279,21 +1284,21 @@ SELECT pg_catalog.setval('canteen.menu_items_id_seq', 12, true);
 -- Name: payments_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.payments_id_seq', 21, true);
+SELECT pg_catalog.setval('canteen.payments_id_seq', 22, true);
 
 
 --
 -- Name: sale_items_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sale_items_id_seq', 27, true);
+SELECT pg_catalog.setval('canteen.sale_items_id_seq', 28, true);
 
 
 --
 -- Name: sales_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.sales_id_seq', 21, true);
+SELECT pg_catalog.setval('canteen.sales_id_seq', 22, true);
 
 
 --
@@ -1307,7 +1312,7 @@ SELECT pg_catalog.setval('canteen.shifts_id_seq', 3, true);
 -- Name: users_id_seq; Type: SEQUENCE SET; Schema: canteen; Owner: canteen_user
 --
 
-SELECT pg_catalog.setval('canteen.users_id_seq', 7, true);
+SELECT pg_catalog.setval('canteen.users_id_seq', 9, true);
 
 
 --
@@ -1405,7 +1410,7 @@ SELECT pg_catalog.setval('inventory.purchase_orders_id_seq', 4, true);
 -- Name: stock_movements_id_seq; Type: SEQUENCE SET; Schema: inventory; Owner: inventory_user
 --
 
-SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 39, true);
+SELECT pg_catalog.setval('inventory.stock_movements_id_seq', 40, true);
 
 
 --
@@ -2227,5 +2232,5 @@ ALTER DEFAULT PRIVILEGES FOR ROLE inventory_user IN SCHEMA inventory GRANT SELEC
 -- PostgreSQL database dump complete
 --
 
-\unrestrict rMGT9Bt1VyH4bQ6CXm7391mgZHWcLP4bCN85Krwefuqb6Ou8kX1WZCbbVW3Edj5
+\unrestrict iHFyQmUK2zWtFImNl3UF65Y2vmmBlAqQWBFk2A8zcxe6m3QfPoVbk91oTldKZMu
 

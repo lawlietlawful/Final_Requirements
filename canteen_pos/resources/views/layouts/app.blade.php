@@ -49,51 +49,70 @@
         </button>
 
         <div class="collapse navbar-collapse" id="canteenNavbar">
+            @php
+                $userRole = strtolower(Auth::user()->role ?? 'cashier');
+                $isAdmin = str_contains($userRole, 'admin') || str_contains($userRole, 'manager');
+            @endphp
+
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-pills gap-1 ms-lg-2">
-                <!-- Canteen Core -->
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
-                        <i class="bi bi-speedometer2 me-1"></i> Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('pos') ? 'active' : '' }}" href="{{ route('pos') }}">
-                        <i class="bi bi-cart3 me-1"></i> Point of Sale
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">
-                        <i class="bi bi-cup-hot me-1"></i> Menu Items
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
-                        <i class="bi bi-tags me-1"></i> Categories
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">
-                        <i class="bi bi-receipt me-1"></i> Orders
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
-                        <i class="bi bi-graph-up me-1"></i> Reports
-                    </a>
-                </li>
+                @if ($isAdmin)
+                    <!-- Administrator Full Access Suite -->
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">
+                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pos') ? 'active' : '' }}" href="{{ route('pos') }}">
+                            <i class="bi bi-cart3 me-1"></i> Point of Sale
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}" href="{{ route('products.index') }}">
+                            <i class="bi bi-cup-hot me-1"></i> Menu Items
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
+                            <i class="bi bi-tags me-1"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">
+                            <i class="bi bi-receipt me-1"></i> Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
+                            <i class="bi bi-graph-up me-1"></i> Reports
+                        </a>
+                    </li>
+                @else
+                    <!-- Cashier Dedicated Workstation Links -->
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('pos') ? 'active' : '' }}" href="{{ route('pos') }}">
+                            <i class="bi bi-cart3 me-1"></i> Point of Sale
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}" href="{{ route('orders.index') }}">
+                            <i class="bi bi-receipt me-1"></i> Shift Orders
+                        </a>
+                    </li>
+                @endif
             </ul>
 
             <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0 flex-wrap">
                 <!-- User Profile Badge -->
                 <div class="cashier-badge d-flex align-items-center gap-2">
-                    <span class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle" style="width: 24px; height: 24px; font-size: 0.75rem;">
-                        <i class="bi bi-cart3"></i>
+                    <span class="d-inline-flex align-items-center justify-content-center {{ $isAdmin ? 'bg-primary' : 'bg-success' }} text-white rounded-circle" style="width: 24px; height: 24px; font-size: 0.75rem;">
+                        <i class="bi {{ $isAdmin ? 'bi-shield-shaded' : 'bi-person-badge' }}"></i>
                     </span>
                     <div class="d-flex flex-column text-start lh-1">
                         <div class="d-flex align-items-center gap-1">
                             <span class="fw-semibold small text-white">{{ Auth::user()->name }}</span>
-                            <span class="badge {{ strtolower(Auth::user()->role ?? '') === 'admin' ? 'bg-primary text-white' : 'bg-success text-white' }}" style="font-size: 0.6rem; letter-spacing: 0.05em;">
-                                {{ strtoupper(Auth::user()->role ?? 'CASHIER') }}
+                            <span class="badge {{ $isAdmin ? 'bg-primary text-white' : 'bg-success text-white' }}" style="font-size: 0.6rem; letter-spacing: 0.05em;">
+                                {{ $isAdmin ? 'ADMINISTRATOR' : 'CASHIER' }}
                             </span>
                         </div>
                         <span style="font-size: 0.68rem; color: #94a3b8;">{{ Auth::user()->idno }} &bull; {{ ucfirst(Auth::user()->role) }}</span>
@@ -101,8 +120,8 @@
                 </div>
 
                 <!-- 1-Click Role Switcher Modal Button -->
-                <button type="button" class="btn btn-outline-light btn-sm py-1 px-2 d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#switchUserModal" title="Switch Cashier" style="font-size: 0.75rem; border-color: rgba(255,255,255,0.25);">
-                    <i class="bi bi-arrow-repeat"></i> Switch Cashier
+                <button type="button" class="btn btn-outline-light btn-sm py-1 px-2 d-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#switchUserModal" title="Switch User" style="font-size: 0.75rem; border-color: rgba(255,255,255,0.25);">
+                    <i class="bi bi-arrow-repeat"></i> Switch User
                 </button>
 
                 <form method="POST" action="{{ route('logout') }}" class="d-inline ms-1">

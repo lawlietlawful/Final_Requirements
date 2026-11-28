@@ -40,34 +40,43 @@ Route::middleware('auth')->group(function () {
     });
 
     // ==========================================
-    // CANTEEN POS MODULE
+    // SHARED POS & ORDERS MODULE
+    // (Accessible by Cashiers and Administrators)
     // ==========================================
 
-    // 1. Dashboard (Chart.js CDN)
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-    // 2. Point of Sale (Livewire 3)
+    // 1. Point of Sale (Livewire 3)
     Route::get('/pos', function () {
         return view('pos');
     })->name('pos');
 
-    // 3. Products Management
-    Route::post('/products/{product}/toggle', [ProductController::class, 'toggleAvailability'])->name('products.toggle');
-    Route::post('/products/{product}/restock', [ProductController::class, 'restock'])->name('products.restock');
-    Route::resource('products', ProductController::class);
-
-    // 4. Categories Management
-    Route::resource('categories', CategoryController::class)->except(['create', 'show', 'edit']);
-
-    // 5. Orders History
+    // 2. Orders History & Detail Viewing
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-    Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
 
-    // 6. Printable Receipt
+    // 3. Printable Thermal Receipt
     Route::get('/receipt/{order}', [ReceiptController::class, 'show'])->name('receipt.show');
 
-    // 7. Sales Reports & CSV Export
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('/reports/export-csv', [ReportController::class, 'exportCsv'])->name('reports.export');
+    // ==========================================
+    // ADMINISTRATOR ONLY MODULE
+    // (Strictly protected by 'admin' middleware)
+    // ==========================================
+    Route::middleware('admin')->group(function () {
+        // Executive Sales Dashboard & Metrics
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Products & Price Management
+        Route::post('/products/{product}/toggle', [ProductController::class, 'toggleAvailability'])->name('products.toggle');
+        Route::post('/products/{product}/restock', [ProductController::class, 'restock'])->name('products.restock');
+        Route::resource('products', ProductController::class);
+
+        // Categories Management
+        Route::resource('categories', CategoryController::class)->except(['create', 'show', 'edit']);
+
+        // Order Cancellation / Voiding
+        Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+
+        // Financial Sales Reports & CSV Audit Export
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/export-csv', [ReportController::class, 'exportCsv'])->name('reports.export');
+    });
 });
